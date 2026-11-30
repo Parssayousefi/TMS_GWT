@@ -15,10 +15,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ.get('TMS_MANUSCRIPT_OUT',str(ROOT / 'manuscript/ds001927_brief_report/20261130')))
-REFERENCE_LIBRARY = ROOT / 'manuscript/current/citation_library.json'
-if not REFERENCE_LIBRARY.exists():
-    REFERENCE_LIBRARY = ROOT / 'manuscript/aachen_brief_report/reference_audit.json'
+OUT = Path(os.environ.get('TMS_MANUSCRIPT_OUT',str(ROOT / 'output/manuscript_build')))
+REFERENCE_LIBRARY = ROOT / 'manuscript/source/citation_library.json'
 REFS = json.loads(REFERENCE_LIBRARY.read_text(encoding='utf-8'))['references']
 
 def ref(authors, title, journal, year, volume, pages, doi, issue=''):
@@ -46,8 +44,8 @@ ABBREVS={'Science Advances':'Sci Adv','Nature Neuroscience':'Nat Neurosci','Natu
     'Proceedings of the National Academy of Sciences':'Proc Natl Acad Sci U S A','NeuroImage':'Neuroimage',
     'Medical Image Analysis':'Med Image Anal','Brain Connectivity':'Brain Connect','Cerebral Cortex':'Cereb Cortex'}
 
-MAIN=(OUT/'manuscript_source.md').read_text(encoding='utf-8')
-SUPP=(OUT/'supplement_source.md').read_text(encoding='utf-8')
+MAIN=(ROOT/'manuscript/source/manuscript_source.md').read_text(encoding='utf-8')
+SUPP=(ROOT/'manuscript/source/supplement_source.md').read_text(encoding='utf-8')
 KEYS=list(dict.fromkeys(re.findall(r'@([a-z]+\d+)',MAIN)))
 assert set(KEYS)<=set(REFS)
 NUMBERS={k:i+1 for i,k in enumerate(KEYS)}
@@ -167,63 +165,29 @@ def make_table(doc, headers, rows, widths):
 
 def pval(x):return '< .001' if x<.001 else f'{x:.3f}'.lstrip('0')
 
+def notebook_table(doc, name, widths):
+    from manuscript_notebook_support import verify_notebook_release
+    verify_notebook_release(ROOT)
+    tables = json.loads((ROOT/'output/manuscript_notebook/manuscript_tables.json').read_text(encoding='utf-8'))
+    data = tables[name]
+    return make_table(doc, data['headers'], data['rows'], widths)
+
+
 def main_table(doc):
-    d=pd.read_csv(OUT/'supplementary_data/pid_inventory.csv')
-    r=pd.read_csv(OUT/'supplementary_data/original_role_inventory.csv')
-    # The original table uses named primary measures; inspect exact schema through assertions.
-    primary=d.query("family == 'primary'")
-    rows=[]
-    for key,label in [('primary50__phi_r','Integration ΦR'),('primary50__storage','Information storage')]:
-        v=primary.loc[primary.metric.eq(key)].iloc[0]
-        rows.append([label,f'{v.estimate:+.5f}',f'[{v.marginal_ci_low:.5f}, {v.marginal_ci_high:.5f}]',pval(v.p_fwer),'2'])
-    for key,label in [('mean_redundancy_pc','Redundancy participation'),('mean_synergy_pc','Synergy participation')]:
-        v=r.query("variant == 'primary50_lag1' and family == 'literature_signature' and site == 'fro' and metric == @key").iloc[0]
-        rows.append([label,f'{v.estimate:+.5f}',f'[{v.marginal_ci_low:.5f}, {v.marginal_ci_high:.5f}]',pval(v.p_fwer),'4'])
-    return make_table(doc,['Outcome','Estimate','95% CI','FWER p','Family size'],rows,[1.55,.85,2.45,.80,.80])
+    return notebook_table(doc, 'Table1', [1.55,.85,2.45,.80,.80])
+
 
 def supp_table_one(doc):
-    f=pd.read_csv(OUT/'supplementary_data/focused_roles.csv')
-    a=pd.read_csv(OUT/'supplementary_data/age_sex_inventory.csv')
-    rows=[]
-    for var,label in [('primary50_lag1','Main graph and lag'),('primary80_lag1','80% coverage'),('primary50_lag2','Lag two samples')]:
-        rr=[]
-        for c in ['fro_post_minus_pre','fro_minus_ctr']:
-            v=f.query("variant == @var and family == 'roles_four' and contrast == @c and metric == 'broadcasters_FPN'").iloc[0]
-            rr += [f'{v.estimate:+.2f} [{v.ci_low:.2f}, {v.ci_high:.2f}]',pval(v.p_fwer)]
-        rows.append([label]+rr)
-    rr=[]
-    for c in ['fro_post_minus_pre','fro_minus_ctr']:
-        v=a.query("source == 'focused_roles' and variant == 'primary50_lag1' and family == 'roles_four' and contrast == @c and metric == 'broadcasters_FPN'").iloc[0]
-        rr += [f'{v.estimate:+.2f} [{v.ci_low:.2f}, {v.ci_high:.2f}]',pval(v.p_fwer_adjusted)]
-    rows.insert(1,['Age and sex adjusted']+rr)
-    return make_table(doc,['Analysis','Frontal change [95% CI]','FWER p','Site contrast [95% CI]','FWER p'],rows,[1.38,1.93,.60,1.93,.61])
+    return notebook_table(doc, 'TableS1', [1.38,1.93,.60,1.93,.61])
+
 
 def supp_table_two(doc):
-    rows=[
-        ['FPN broadcasters, frontal–control','−1.86','.919','16 network-role tests'],
-        ['FPN gateways, frontal–control','+1.48','.979','16 network-role tests'],
-        ['FPN redundancy PC, frontal change','−0.005122','.347','2 participation measures'],
-        ['FPN synergy PC, frontal change','+0.000323','.414','2 participation measures'],
-        ['FPN redundancy PC, frontal–control','−0.010832','.247','2 participation measures'],
-        ['FPN synergy PC, frontal–control','−0.000129','.952','2 participation measures'],
-        ['DAN gateways, occipital–control','+0.71','.048 / .055','4 gateway / 8 role tests'],
-        ['Outside source synergy, frontal–control','−0.003635','.997','3 information measures'],
-    ]
-    if (OUT/'supplementary_data/reviewer_response/frontal_broad_16_role_tests.csv').exists():
-        broad=pd.read_csv(OUT/'supplementary_data/reviewer_response/frontal_broad_16_role_tests.csv')
-        v=broad.query("metric=='broadcasters_FPN'").iloc[0]
-        rows.insert(0,['FPN broadcasters, frontal change',f'{v.estimate:+.2f}',pval(v.p_fwer),'16 network-role tests'])
-    return make_table(doc,['Outcome and contrast','Estimate','FWER p','Correction family'],rows,[2.65,.9,.85,2.05])
+    return notebook_table(doc, 'TableS2', [2.65,.9,.85,2.05])
+
 
 def supp_table_three(doc):
-    d=pd.read_csv(OUT/'supplementary_data/reviewer_response/motion_condition_summary.csv').set_index(['site','time'])
-    rows=[]
-    for site,label in [('fro','Frontal'),('ctr','Control')]:
-        for time,tlabel in [('pre','before'),('post','after')]:
-            v=d.loc[(site,time)]
-            rows.append([f'{label} {tlabel}',f'{v.mean_fd_mm:.3f} ({v.sd_fd_mm:.3f})',
-                         f'{v.mean_high_fd_percent:.2f} ({v.sd_high_fd_percent:.2f})'])
-    return make_table(doc,['Condition','Mean FD (mm)','High-FD frames (%)'],rows,[2.65,1.9,1.9])
+    return notebook_table(doc, 'TableS3', [2.65,1.9,1.9])
+
 
 def add_reference(doc,key,style):
     r=REFS[key];p=doc.add_paragraph();p.paragraph_format.line_spacing=1
@@ -330,12 +294,13 @@ def package_data():
         for p in sorted((OUT/'figures').glob('*.tiff')):z.write(p,p.name)
 
 if __name__=='__main__':
-    reports=[build(MAIN,'apa','TMS_Workspace_Brief_Report_APA.docx'),
-             build(MAIN,'frontiers','TMS_Workspace_Brief_Report_Frontiers.docx'),
+    from prepare_ds001927_manuscript_assets import main as prepare_assets
+    prepare_assets()
+    reports=[build(MAIN,'frontiers','TMS_Workspace_Brief_Report_Frontiers.docx'),
              build(SUPP,'frontiers','TMS_Workspace_Supplement.docx',supp=True)]
     package_data()
     (OUT/'reference_audit.json').write_text(json.dumps({'references':{k:REFS[k] for k in KEYS},'count':len(KEYS)},ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'build_receipt.json').write_text(json.dumps({'documents':reports,'no_new_inference':not (OUT/'revision_log.json').exists(),
         'revision_scope':'If revised: one additional within-frontal 16-role maxT family; descriptive motion/coverage summaries; no imaging, PID, or role recomputation and no added motion covariate.',
         'pending_author_fields':['byline and affiliations','correspondence','funding','conflicts','contributions','secondary ethics determination'],
-        'citation_styles':'APA author-date reading copy; Frontiers numbered submission copy'},indent=2),encoding='utf-8')
+        'citation_styles':'One Frontiers numbered submission manuscript'},indent=2),encoding='utf-8')

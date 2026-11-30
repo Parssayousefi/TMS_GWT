@@ -13,8 +13,8 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'manuscript/ds001927_brief_report/20261130_revised'
-OUT = ROOT / 'manuscript/current'
+SOURCE = ROOT / 'output/manuscript_build'
+OUT = ROOT / 'manuscript'
 
 
 def markdown(docx, target, figures):
@@ -43,32 +43,38 @@ def markdown(docx, target, figures):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'figures').mkdir(exist_ok=True)
-    names = ['TMS_Workspace_Brief_Report_APA.docx', 'TMS_Workspace_Brief_Report_Frontiers.docx',
-             'TMS_Workspace_Supplement.docx', 'manuscript_source.md', 'supplement_source.md',
-             'Response_to_Reviewer.txt', 'reference_audit.json', 'build_receipt.json',
-             'revision_log.json', 'revision_asset_receipt.json', 'focused_presentation_receipt.json']
+    (OUT / 'source').mkdir(exist_ok=True)
+    names = {
+        'TMS_Workspace_Brief_Report_Frontiers.docx': 'Manuscript.docx',
+        'TMS_Workspace_Supplement.docx': 'Supplement.docx',
+        'Response_to_Reviewer.txt': 'Response_to_Reviewer.txt',
+    }
+    for name in ['manuscript_source.md', 'supplement_source.md', 'reference_audit.json',
+                 'build_receipt.json', 'revision_log.json', 'revision_asset_receipt.json',
+                 'focused_presentation_receipt.json']:
+        names[name] = 'source/' + name
     copied = {}
-    for name in names:
-        shutil.copy2(SOURCE / name, OUT / name)
-        copied[name] = hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+    for name, destination in names.items():
+        shutil.copy2(SOURCE / name, OUT / destination)
+        copied[destination] = hashlib.sha256((OUT / destination).read_bytes()).hexdigest()
     # The document builder uses this metadata library; no source paper full texts.
-    library = ROOT / 'manuscript/aachen_brief_report/reference_audit.json'
-    if library.exists():
-        shutil.copy2(library, OUT / 'citation_library.json')
-    elif not (OUT / 'citation_library.json').exists():
+    library = OUT / 'source/citation_library.json'
+    if not library.exists():
         raise FileNotFoundError('The reviewed reference metadata library is required.')
+    copied['source/citation_library.json'] = hashlib.sha256(library.read_bytes()).hexdigest()
     for p in (SOURCE / 'figures').iterdir():
         if p.suffix in ('.png', '.tiff'):
             shutil.copy2(p, OUT / 'figures' / p.name)
             copied['figures/' + p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
-    markdown(OUT / names[0], OUT / 'manuscript.md',
+    markdown(OUT / 'Manuscript.docx', OUT / 'manuscript.md',
              ['Figure_1_individual_FPN_roles', 'Figure_2_focused_role_contrasts'])
-    markdown(OUT / names[2], OUT / 'supplement.md', ['Figure_S1_workspace_composition'])
-    (OUT / 'public_export.json').write_text(json.dumps({
+    markdown(OUT / 'Supplement.docx', OUT / 'supplement.md', ['Figure_S1_workspace_composition'])
+    (OUT / 'release.json').write_text(json.dumps({
         'date': '2026-11-30', 'source': SOURCE.relative_to(ROOT).as_posix(),
-        'scope': 'Reviewed manuscript, figures and editorial metadata; no participant data archives.',
+        'scope': 'One final Frontiers manuscript, its supplement and supporting files; no participant data archives.',
         'sha256': copied, 'docx_bytes_unchanged': True,
         'author_declarations_pending': True,
+        'analysis_notebook': 'notebooks/Manuscript_Analysis.ipynb',
     }, indent=2) + '\n', encoding='utf-8')
     print('Public manuscript exported:', len(copied), 'reviewed assets; data archives excluded.')
 

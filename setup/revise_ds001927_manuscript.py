@@ -5,8 +5,8 @@ import json
 import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
-OLD=ROOT/'manuscript/ds001927_brief_report/20261130'
-OUT=ROOT/'manuscript/ds001927_brief_report/20261130_revised'
+OLD=ROOT/'archive/manuscript_versions_20261130/ds001927_brief_report/20261130'
+OUT=ROOT/'output/manuscript_build'
 EVIDENCE=ROOT/'output/ds001927_review_response_20261130'
 
 def main():

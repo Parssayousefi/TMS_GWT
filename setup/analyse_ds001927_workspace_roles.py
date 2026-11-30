@@ -320,7 +320,7 @@ def figures(frame,result):
 def main():
     OUT.mkdir(parents=True,exist_ok=False)
     freeze=queue.read(pid.FREEZE);reference=publication.load_reference(r.ROOT)
-    source_files=[Path(__file__),SPEC,pid.FREEZE,Path(publication.__file__),r.ROOT/'pipeline/Global_Workspace_Complete_Pipeline_publication.ipynb',
+    source_files=[Path(__file__),SPEC,pid.FREEZE,Path(publication.__file__),r.ROOT/'archive/notebooks_20261130/Global_Workspace_Complete_Pipeline_publication.ipynb',
         r.ROOT/'manuscript/aachen_brief_report/sources/yousefi2026.xml',*reference['input_files']]
     r.save(OUT/'analysis_specification.json',dict(started_utc=r.now(),specification=queue.read(SPEC),
         input_sha256={str(p):r.sha(p) for p in source_files}))

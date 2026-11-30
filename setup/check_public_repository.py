@@ -13,6 +13,7 @@ from io import BytesIO
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 10 * 1024 * 1024
+PUBLIC_NOTEBOOK = 'notebooks/Manuscript_Analysis.ipynb'
 SECRETS = {
     'private key': re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'),
     'GitHub token': re.compile(rb'\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b'),
@@ -47,9 +48,37 @@ def main():
             findings.append((name, 'data archives must stay local'))
         if suffix == '.ipynb':
             nb = json.loads(data)
-            if any(c.get('outputs') or c.get('execution_count') is not None or
-                   c.get('attachments') for c in nb.get('cells', [])):
-                findings.append((name, 'notebook contains execution outputs or attachments'))
+            if name != PUBLIC_NOTEBOOK:
+                findings.append((name, 'only the canonical analysis notebook may be published'))
+            else:
+                code = [c for c in nb.get('cells', []) if c.get('cell_type') == 'code']
+                if not code or any(c.get('execution_count') is None for c in code):
+                    findings.append((name, 'canonical notebook must be fully executed'))
+                if not nb.get('metadata', {}).get('manuscript_analysis', {}).get('canonical'):
+                    findings.append((name, 'missing canonical publication metadata'))
+                outputs = [o for c in code for o in c.get('outputs', [])]
+                if any(o.get('output_type') == 'error' for o in outputs):
+                    findings.append((name, 'notebook execution failed'))
+                last = json.dumps(code[-1].get('outputs', []), ensure_ascii=False) if code else ''
+                if 'PASS — all numerical manuscript claims and all four tables traced.' not in last:
+                    findings.append((name, 'missing final manuscript numerical audit'))
+                public_text = '\n'.join(''.join(o.get('text', [])) + '\n' +
+                    ''.join(o.get('data', {}).get('text/html', [])) + '\n' +
+                    ''.join(o.get('data', {}).get('text/plain', [])) for o in outputs)
+                if re.search(r'(?:<th[^>]*>\s*(?:subject|participant_id)|\bsub-s\d{3}\b)', public_text, re.I):
+                    findings.append((name, 'notebook output appears to expose individual data rows or input paths'))
+                if any(c.get('attachments') for c in nb.get('cells', [])):
+                    findings.append((name, 'unexpected notebook attachments'))
+                from manuscript_notebook_support import notebook_source_hash
+                receipt_path = ROOT/'output/manuscript_notebook/completion.json'
+                if receipt_path.exists():
+                    receipt = json.loads(receipt_path.read_text())
+                    if receipt.get('notebook_source_sha256') != notebook_source_hash(nb):
+                        findings.append((name, 'staged notebook source differs from executed audit'))
+                    from hashlib import sha256
+                    for artifact, digest in receipt.get('manuscript_sha256', {}).items():
+                        if artifact in names and sha256(git('show', ':'+artifact)).hexdigest() != digest:
+                            findings.append((artifact, 'staged manuscript differs from the notebook audit'))
         if suffix == '.docx':
             with zipfile.ZipFile(BytesIO(data)) as z:
                 texts = b'\n'.join(z.read(n) for n in z.namelist() if n.endswith('.xml'))

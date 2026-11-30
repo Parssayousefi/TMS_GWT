@@ -9,7 +9,7 @@ import json
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'manuscript/ds001927_brief_report/20261130_revised'
+OUT = ROOT / 'output/manuscript_build'
 BACKUP = OUT / 'qa/before_focused_presentation'
 BACKUP.mkdir(parents=True, exist_ok=True)
 

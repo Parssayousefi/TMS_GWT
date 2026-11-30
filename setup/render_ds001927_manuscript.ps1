@@ -1,4 +1,4 @@
-param([string]$DocumentRoot = 'D:\projects\TMS_GWT\manuscript\ds001927_brief_report\20261130')
+param([string]$DocumentRoot = 'D:\projects\TMS_GWT\output\manuscript_build')
 $ErrorActionPreference = 'Stop'
 $taskRoot = $DocumentRoot
 $taskPairs = @(

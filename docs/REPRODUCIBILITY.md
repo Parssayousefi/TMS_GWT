@@ -29,11 +29,22 @@ The downloader is `setup/download_ds001927.py`. The
    parcellation and deconvolution through `run_ds001927_downstream.py`.
 4. `run_ds001927_pid.py` validates released signals, freezes common coverage and
    estimates the PID endpoints and declared sensitivities.
-5. Run the workspace-role, focused-family, age/sex and FPN-participation analyses
-   using their matching `setup/analyse_ds001927_*.py` scripts and dated plans.
-6. Numerical verification scripts compare pairing, role definitions, exact
-   maximum-t inference and MATLAB/Python atoms. The reviewer-response script adds
-   the saved broader-family sensitivity and descriptive diagnostics.
+5. Execute **`notebooks/Manuscript_Analysis.ipynb`**, the only authoritative
+   publication analysis workflow, using `python setup/run_manuscript_notebook.py`.
+   It reconstructs all reported endpoints from the frozen TMS atoms and reruns
+   the paired group tests, focused and broader families, age/sex and coverage/lag
+   sensitivities, motion descriptions, baseline Dice and figure/table generation.
+6. The notebook checks the saved extraction, independently recalculates the
+   MATLAB/Python validation discrepancy, and audits the final Word files against
+   its calculated values. Every numerical paragraph is mapped to evidence IDs;
+   all four tables must match exactly. Settings and external literature numbers
+   are explicitly distinguished from estimates calculated here.
+
+Install `requirements-notebook.txt` in the scientific Python environment before
+execution. The runner uses that environment in a fresh kernel and retains actual
+outputs. Original analysis scripts remain as dated provenance and tested helper
+implementations; their standalone outputs are not competing publication results.
+The notebook does not rerun imaging preprocessing, MATLAB or any reference cohort.
 
 Adapters enforce source hashes, review gates and output-directory checks. Some
 analyses intentionally refuse to overwrite a completed output directory. A new
@@ -48,16 +59,24 @@ The original endpoints and analysis history are documented in the
 
 ## Public manuscript
 
-`manuscript/current/` is the canonical public copy. The reviewed Word files,
-figures and extracted Markdown are readable without downloading data.
-`setup/export_public_manuscript.py` refreshes this copy from the verified local
-revision and never copies participant tables or ZIP archives.
+`manuscript/Manuscript.docx` and `manuscript/Supplement.docx` are the only final
+Word files. Figures and extracted Markdown are readable without downloading data.
+Older versions are physically archived under ignored `archive/`; local build work
+and QA are in `output/manuscript_build/`. The export script never copies participant
+tables or ZIP archives into the public manuscript folder.
 
-Rebuilding figures and statistical tables requires the ignored scalar outputs.
-`setup/build_ds001927_manuscript_documents.py` accepts `TMS_MANUSCRIPT_OUT` and
-uses the public citation library. The source Markdown, table builders and figure
-scripts are preserved; Word layout is checked by the render/rasterization helpers.
-The full submission package, including Supplementary Data 1, remains local.
+Rebuilding the analysis requires ignored atoms, per-scan QC, demographics and the
+coverage freeze. The executed notebook stores aggregate tables/figures, a numeric
+evidence catalogue and hashes under `output/manuscript_notebook/`. The Word builder
+reads these tables and figures only; it no longer supplies hard-coded statistics.
+It rejects changed inputs or notebook code until re-execution. Editable prose and
+the citation library live in `manuscript/source/`. After a prose edit, rebuild and
+export the documents, then rerun the notebook audit against the final files.
+
+`setup/build_ds001927_manuscript_documents.py` accepts `TMS_MANUSCRIPT_OUT`.
+Word layout is checked using the render/rasterization helpers when content or
+layout changes. The full submission package, including Supplementary Data 1,
+remains local. Renaming the final files did not change their Word contents.
 
 ## Checks without study data
 

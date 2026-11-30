@@ -73,7 +73,7 @@ def scoped_means(values, masks):
 def audit_reference(out):
     ref = tms.load_reference(ROOT)
     for path in ref['input_files']: track(path)
-    track(ROOT/'pipeline/Global_Workspace_Complete_Pipeline_publication.ipynb')
+    track(ROOT/'archive/notebooks_20261130/Global_Workspace_Complete_Pipeline_publication.ipynb')
     edges, masks = edge_scopes(ref['workspace'])
     assert {s: int(m.sum()) for s,m in masks.items()} == {
         'whole_brain': 102831, 'within_workspace': 27495,

@@ -7,14 +7,14 @@ The Brief Research Report uses **Castrillon et al., OpenNeuro ds001927**:
 
 ## Start here
 
-- **[Read the manuscript](manuscript/current/manuscript.md)**.
-- **[APA Word document](manuscript/current/TMS_Workspace_Brief_Report_APA.docx)** and
-  **[Frontiers Word document](manuscript/current/TMS_Workspace_Brief_Report_Frontiers.docx)**.
-- **[Supplement](manuscript/current/supplement.md)** and
-  **[review response](manuscript/current/Response_to_Reviewer.txt)**.
+- **[Read the manuscript](manuscript/manuscript.md)**.
+- **[Final Word manuscript](manuscript/Manuscript.docx)** and **[Word supplement](manuscript/Supplement.docx)**.
+- **[Executed analysis notebook](notebooks/Manuscript_Analysis.ipynb)** — the single numerical source for the paper, with printed results and a manuscript-number audit.
+- **[Supplement](manuscript/supplement.md)** and
+  **[review response](manuscript/Response_to_Reviewer.txt)**.
 - **[Reproduction guide](docs/REPRODUCIBILITY.md)** and **[data policy](docs/DATA_POLICY.md)**.
 
-The manuscript/current folder is the single public manuscript version.
+The manuscript folder contains one final paper and its supplement. Older drafts are preserved in an ignored archive outside that folder.
 Author-specific declarations remain pending. Dated drafts and complete submission
 packages containing participant tables stay local.
 
@@ -36,13 +36,13 @@ effect or replication of the full psychedelic pattern. Analysis timing is explic
 
 | Folder | Purpose |
 | --- | --- |
-| manuscript/current | Current paper, supplement, figures and editorial metadata |
+| manuscript | One final paper, supplement, figures and editable sources |
 | setup | Execution adapters, analysis/report scripts and tests |
 | pipeline | Production methods, settings, atlas labels and fixed group references |
 | numit-phiid/numit | Information-decomposition and normalization code |
 | docs | Methods, dated analysis plans and historical results |
 | PROVENANCE | Versioned plans, environment records and code-change notes |
-| notebooks | Source notebook with execution outputs removed |
+| notebooks | One executed manuscript analysis notebook with numerical traceability |
 | data, output, reruns, logs | Local data and generated artifacts, ignored by Git |
 
 Source imaging: [OpenNeuro ds001927 v2.1.0](https://doi.org/10.18112/openneuro.ds001927.v2.1.0).
@@ -57,7 +57,7 @@ remain as fixed reference resources.
     python setup/check_public_repository.py
 
 Tests use synthetic inputs. The publication checker verifies the Git index,
-including data exclusions and notebook outputs. No imaging pipeline runs as part
+including data exclusions and the one permitted executed publication notebook. No imaging pipeline runs as part
 of these checks. Full reproduction requires the data and software in the guide.
 
 ## Earlier datasets

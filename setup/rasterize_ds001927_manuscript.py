@@ -6,7 +6,7 @@ from pdf2image import convert_from_path
 from pypdf import PdfReader
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path(os.environ.get('TMS_MANUSCRIPT_OUT',str(ROOT/'manuscript/ds001927_brief_report/20261130')))
+OUT=Path(os.environ.get('TMS_MANUSCRIPT_OUT',str(ROOT/'output/manuscript_build')))
 POPPLER=Path(r'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\poppler\Library\bin')
 receipt={'renderer':'Native Word export plus bundled Poppler; packaged render_docx unavailable because LibreOffice is not bundled on Windows.', 'dpi':120}
 for kind in ['apa','frontiers','supplement']:

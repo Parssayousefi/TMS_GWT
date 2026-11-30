@@ -21,7 +21,7 @@ class PublicationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ref = tms.load_reference(ROOT)
-        notebook = json.loads((ROOT / 'pipeline/Global_Workspace_Complete_Pipeline_publication.ipynb').read_text(encoding='utf-8'))
+        notebook = json.loads((ROOT / 'archive/notebooks_20261130/Global_Workspace_Complete_Pipeline_publication.ipynb').read_text(encoding='utf-8'))
         tree = ast.parse(''.join(notebook['cells'][2]['source']))
         functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {'participation_coefficient', 'classify_roles'}]
         cls.original = {'np': np, 'stats': stats, 'modules': cls.ref['modules'], 'workspace': cls.ref['workspace'], 'N_ROI': 454}

@@ -1,4 +1,9 @@
 """Populate the skill-scaffolded TMS publication notebook with runnable analyses."""
+
+# Superseded publication entry point; retain the body only as historical provenance.
+if __name__ == "__main__":
+    raise SystemExit("Use python setup/run_manuscript_notebook.py; the single canonical notebook is notebooks/Manuscript_Analysis.ipynb.")
+
 from pathlib import Path
 from textwrap import dedent
 import nbformat as nbf

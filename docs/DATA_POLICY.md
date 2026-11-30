@@ -9,7 +9,7 @@ are stored locally and must not be committed.
 - `data/`, `pipeline/data/`, imaging derivatives, time series and PID matrices.
 - `output/`, `outputs/`, `reruns/`, logs, work directories and caches.
 - CSV/TSV data tables, spreadsheets, databases and compressed data archives.
-- Generated dashboards, notebook outputs, scan-level QC receipts and run queues.
+- Generated dashboards, historical notebook outputs, scan-level QC receipts and run queues.
 - Dated manuscript builds, reviewer scratch work and complete submission packages
   that contain supplementary participant tables.
 - Credentials, private keys, local application configuration and software licences.
@@ -18,6 +18,11 @@ The small frozen HCP **group reference mask and gradient**, and the atlas-to-net
 label table, are explicit reference-resource exceptions. They are needed to define
 the analysis graph and contain no individual imaging or psychedelic cohort data.
 Manuscript figures and reported aggregate estimates are publication outputs.
+The single executed `notebooks/Manuscript_Analysis.ipynb` is also a publication
+output: it retains aggregate tables, the existing anonymous manuscript figures,
+and a numerical evidence audit. It never prints participant-level data tables.
+Underlying data and complete execution manifests remain ignored. Older notebooks
+and manuscript drafts are preserved in the ignored `archive/` folder.
 
 ## Before pushing
 
@@ -29,7 +34,7 @@ git diff --cached --stat
 ```
 
 The check examines the Git index for ignored files, credential patterns, embedded
-workbooks, notebook outputs and files larger than 10 MiB. It prints file names and
+workbooks, unauthorized notebook outputs and files larger than 10 MiB. It prints file names and
 issue types without printing potential credentials. Do not use `git add -f` to
 bypass the data exclusions.
 

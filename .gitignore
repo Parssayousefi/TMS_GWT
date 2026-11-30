@@ -85,9 +85,23 @@ PROVENANCE/MANIFEST.tsv
 manuscript/aachen_brief_report/*.docx
 manuscript/aachen_brief_report/figures/
 
-# One public manuscript directory; dated builds and submission data stay local.
+# One final manuscript; historical versions and build work stay outside this folder.
 /manuscript/*
-!/manuscript/current/
+!/manuscript/Manuscript.docx
+!/manuscript/Supplement.docx
+!/manuscript/README.md
+!/manuscript/manuscript.md
+!/manuscript/supplement.md
+!/manuscript/Response_to_Reviewer.txt
+!/manuscript/release.json
+!/manuscript/figures/
+!/manuscript/source/
+/archive/
+
+# One executed publication notebook; historical notebooks stay in the local archive.
+**/*.ipynb
+!/notebooks/Manuscript_Analysis.ipynb
+/notebooks/*.execution.json
 
 # Data tables and archives are not code. Keep only fixed public reference labels.
 **/*.csv
