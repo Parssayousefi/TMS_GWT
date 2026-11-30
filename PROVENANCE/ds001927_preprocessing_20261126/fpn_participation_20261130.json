@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-11-30T12:00:54.898207+00:00",
+  "status": "user-requested follow-up after descriptive inspection, not preregistered",
+  "input_sha256": {
+    "output\\ds001927_workspace_roles_20261129\\regional_roles.csv": "031fcd0fefb233447640bbcf6653428ab607fb118722b2441c6f5eca30d4419c",
+    "output\\ds001927_workspace_roles_20261129\\scan_role_metrics.csv": "992343915d59e8f76dcab415693b10916da7655f489cf0692cdd02af0a47886a",
+    "PROVENANCE\\ds001927_preprocessing_20261126\\common_coverage_freeze_20261128.json": "c0c8f0e44d7543c5eb284e876b0577c720d0f5b15f503f2ee76207926066b15b",
+    "data\\ds001927\\participants.tsv": "81e6a83c952afb792ff2d090a3d6e16a347efdd36cb597db73b227d518b6f032"
+  },
+  "participants": [
+    "s001",
+    "s002",
+    "s003",
+    "s004",
+    "s005",
+    "s006",
+    "s007",
+    "s008",
+    "s009",
+    "s010",
+    "s011",
+    "s012",
+    "s013",
+    "s014",
+    "s015",
+    "s016",
+    "s018",
+    "s019",
+    "s020",
+    "s021",
+    "s023"
+  ],
+  "variant": "primary50_lag1",
+  "outcome": "mean participation coefficient across the fixed covered FPN workspace parcels",
+  "family": [
+    "redundancy_pc",
+    "synergy_pc"
+  ],
+  "n_tests_per_family": 2,
+  "contrasts": [
+    "frontal post-pre",
+    "(frontal post-pre)-(control post-pre)"
+  ],
+  "correction": "Two-sided shared-participant-sign maximum-t across the two FPN PCs, separately within each contrast; not across all project analyses.",
+  "adjustment": "Unadjusted paired inference and existing age/sex-centered Freedman-Lane sensitivity; no extra FD covariate.",
+  "mechanical_decomposition": "Two-factor Shapley decomposition of broadcaster-count change after swapping pre/post synergy and redundancy rank vectors. Descriptive classification arithmetic, not causal mediation or independent confirmation.",
+  "modifications": "New summary adapter only; no preprocessing, PID, HCP or psychedelic reruns."
+}

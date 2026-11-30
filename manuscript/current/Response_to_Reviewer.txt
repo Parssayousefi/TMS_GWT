@@ -1,0 +1,38 @@
+Response to the independent manuscript review
+30 November 2026
+
+The revision preserves the original outcome estimates, sample, focused maxT correction, and active-control comparison. The main text is shorter. The only additional inferential calculation is the requested within-frontal 16-role maxT family, using existing participant-level changes. Motion and coverage additions are descriptive; no imaging preprocessing, PID estimation, role extraction, or motion-adjusted outcome model was rerun.
+
+1. Selection and correction families
+
+The Statistical analysis section now states the chronology explicitly: the 26 November plan specified the primary integration/storage endpoints and coverage/lag settings before PID estimation; the 29 November broad role analysis followed the initial PID results; the focused FPN/DAN family and frontal-only comparisons were added on 30 November after inspecting the existing results. The focused analysis is described as outcome-informed exploration.
+
+The four-outcome FPN/DAN maximum-t analysis remains the main reported workspace-role result because it addresses the literature-motivated network question. The requested broader within-frontal sensitivity check is reported in Table S2 and its note, with a pointer from the main Methods and sensitivity Results: the FPN broadcaster estimate remains −1.62 regions, with maxT p = .053 across all 16 network-role outcomes, compared with p = .021 across the four focused outcomes. The broader check addresses correction across every network; it is not an additional correction applied to the focused p value. Both families and the exploratory analysis chronology remain explicit. The added 16-outcome inventory and dated chronology records are in Supplementary Data 1. Original estimates and focused-family p values have not changed.
+
+2. Coverage and temporal lag
+
+Methods now explains the pre-outcome 50% rule as a study-specific majority-coverage threshold for constructing a common usable graph, without presenting it as a universal validated standard. Figure S1 gains a coverage-distribution panel, and Supplementary Data 1 supplies all parcel identities, coverage fractions, network labels, and frozen workspace membership.
+
+Table S1 now includes the existing marginal 95% confidence intervals for the main, age/sex, coverage, and lag analyses. The stricter-coverage frontal estimate is −0.10 [−0.97, 0.78]. The longer-lag estimate is −1.38 [−3.05, 0.29]. Results and Discussion explicitly distinguish the latter's loss of significance from evidence that the effect differs between lags. No threshold was changed and no new spatial or lagged analysis was run. Optional rank-margin analyses were not added.
+
+3. Motion and participant influence
+
+Table S3 now reports mean FD and the percentage of high-FD frames for all four required conditions, using the original retained-window QC summaries. Mean FD changed by −0.0082 mm in the frontal session and −0.0090 mm in the control session. The frontal-minus-control FD contrast was +0.0008 mm, 95% CI [−0.0157, 0.0172]. Descriptive Spearman associations between matched FD and broadcaster changes were .36 for frontal change and .15 for the site contrast.
+
+These observations do not establish independence from motion. The revised Results and limitations explicitly retain residual motion confounding as unresolved, and the unchanged sample under stricter screening is no longer presented as independent reassurance. No additional continuous-motion adjustment was introduced; the conditional request for a motion-adjusted outcome model was not adopted. The inference remains a tentative within-session association. Previously computed participant contrasts and influence summaries are supplied for inspection, with all 21 eligible participants retained in the principal results.
+
+4. Reproducible methods and intervention details
+
+Methods specifies the Schaefer-400 seven-network cortex plus Tian scale-4 subcortex, with subcortex forming the eighth participation module. Supplementary Data 1 includes a processing configuration, resource hashes, the frozen parcel/membership table, and the deconvolution script. The supplement gives the rsHRF v2.5 gamma-basis, event, temporal-grid, onset-search, and Wiener settings and the processing order.
+
+The stimulation description now specifies left-hemispheric targets, individual pretreatment ICA-based localization, neuronavigation, and the occipital and control target anatomy. The source paper reports counterbalanced sessions on separate days but does not specify exact intervals; this reporting limit is stated rather than an interval being invented.
+
+Minor comments
+
+Storage is identified as one of six processing modes; xtx and yty are defined. Figure 2 now describes means of participant-level contrasts. Table 1 uses five decimal places, with full precision retained in the data files. Repeated mechanistic, causal, and clinical qualifications have been consolidated while preserving the substantive limitations.
+
+Author-specific declarations remain pending: byline/affiliations, correspondence, contributions, funding, conflicts, and the institution's secondary-analysis ethics determination. Identifying information remains omitted as requested. These fields require author input before submission and have not been fabricated.
+
+Revision limits
+
+This response resolves the requested reporting gaps and adds bounded diagnostics from existing outputs. It does not turn the exploratory association into a robust, stimulation-site-specific or motion-independent effect. No further dataset, normalization, alternative correction method, or expanded outcome search was introduced.

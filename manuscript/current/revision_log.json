@@ -1,0 +1,124 @@
+{
+  "source_sha256": "d2a829665ca8dfea1cca71c1efde2045b7be36d05f4a7d3ebb02c9a2a95c3052",
+  "changes": [
+    {
+      "paragraph": "Psychedelics alter the distribution",
+      "old_words": 212,
+      "new_words": 219
+    },
+    {
+      "paragraph": "The literature motivates a directional expectation",
+      "old_words": 95,
+      "new_words": 64
+    },
+    {
+      "paragraph": "We analyzed OpenNeuro dataset",
+      "old_words": 87,
+      "new_words": 114
+    },
+    {
+      "paragraph": "CONN denoising included",
+      "old_words": 80,
+      "new_words": 112
+    },
+    {
+      "paragraph": "To avoid interpreting missing signal",
+      "old_words": 82,
+      "new_words": 103
+    },
+    {
+      "paragraph": "We estimated Gaussian minimum-mutual-information",
+      "old_words": 113,
+      "new_words": 105
+    },
+    {
+      "paragraph": "For each participant, the main experimental contrast",
+      "old_words": 101,
+      "new_words": 123
+    },
+    {
+      "paragraph": "The broader eight-network role inventory",
+      "old_words": 110,
+      "new_words": 101
+    },
+    {
+      "paragraph": "Numerical validation compared",
+      "old_words": 70,
+      "new_words": 56
+    },
+    {
+      "paragraph": "Within the frontal session, mean FPN broadcaster",
+      "old_words": 104,
+      "new_words": 117
+    },
+    {
+      "paragraph": "Age and sex adjustment retained",
+      "old_words": 118,
+      "new_words": 156
+    },
+    {
+      "paragraph": "This exploratory reanalysis identified fewer",
+      "old_words": 105,
+      "new_words": 76
+    },
+    {
+      "paragraph": "The distinction between counts, participation",
+      "old_words": 108,
+      "new_words": 79
+    },
+    {
+      "paragraph": "The size of the candidate effect",
+      "old_words": 100,
+      "new_words": 63
+    },
+    {
+      "paragraph": "The relation to Yousefi et al.",
+      "old_words": 114,
+      "new_words": 84
+    },
+    {
+      "paragraph": "The original connectivity analysis offers",
+      "old_words": 99,
+      "new_words": 68
+    },
+    {
+      "paragraph": "The receptor interpretation requires",
+      "old_words": 108,
+      "new_words": 64
+    },
+    {
+      "paragraph": "The active-control condition materially",
+      "old_words": 111,
+      "new_words": 65
+    },
+    {
+      "paragraph": "Spatial coverage and temporal scale",
+      "old_words": 104,
+      "new_words": 79
+    },
+    {
+      "paragraph": "Several additional limits define",
+      "old_words": 114,
+      "new_words": 88
+    },
+    {
+      "paragraph": "For the intersection of psychedelic medicine",
+      "old_words": 101,
+      "new_words": 50
+    },
+    {
+      "paragraph": "For subsequent work, the useful target",
+      "old_words": 110,
+      "new_words": 63
+    }
+  ],
+  "numerical_policy": "Existing estimates and p values unchanged. New broader-family p and descriptive motion values are identified. Table precision intentionally reduced.",
+  "interpretation_correction": "Longer-lag uncertainty no longer treated as evidence of an effect difference.",
+  "pending_author_only_fields": [
+    "byline and affiliations",
+    "funding",
+    "conflicts",
+    "contributions",
+    "institutional secondary-analysis ethics determination"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "request": "Adjust the current ds001927 analyses for age and sex and compare with the existing results.",
+  "sample": "Same 21 complete participants; link public participants.tsv by participant ID, never by row position. Retain s011 and all existing QC rules.",
+  "scope": "All saved primary PID, processing-mode, Aachen-motivated and workspace-role inferential families; the focused FPN/DAN frontal-only/direct/secondary families and their saved coverage/lag sensitivities; the outside-workspace synergy/Phi/PhiR follow-up. Descriptive spatial masks and Dice are not intervention models and are not rederived.",
+  "model": "One row per participant: existing within-person contrast ~ intercept + (age - cohort mean age) + (male indicator - cohort male proportion). The intercept estimates average change at this cohort's demographics. This is equivalent to adjusting for age/sex dependence of changes; stable main age/sex effects already cancel within person.",
+  "inference": "Two-sided OLS intercept statistic, 18 residual degrees of freedom. Freedman-Lane sign flips of nuisance-only residuals, refitting nuisance effects each time. Enumerate all 2^21 signs via 2^20 global-sign-symmetric representatives. Shared signs and maximum absolute t within each unchanged named family. Enumeration has no Monte Carlo error but nuisance-adjusted inference is approximate, not a finite-sample exact randomization test. Assumes independent symmetric errors and linear additive age/sex response effects.",
+  "sensitivity": "Also retain OLS parametric and HC3 robust t intervals/p-values with Holm correction within the same families; do not select an inference method based on significance.",
+  "validation": "Independent explicit refits on known-data tests and actual contrasts; statsmodels OLS/HC3 parity; no-nuisance result matches original exact sign flips; participant order and input hashes verified.",
+  "constraints": "No extra FD covariate, new exclusions, age-by-sex interaction search, new outcome family, raw data processing, HCP/psychedelic rerun, or questionnaire claims. Saved original results remain unchanged."
+}

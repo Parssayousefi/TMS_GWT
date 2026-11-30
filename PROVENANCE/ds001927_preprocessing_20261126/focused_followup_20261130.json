@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "reason": "User requests focused FPN/DAN families, frontal-only change, network workspace composition, investigation of s011 and the Aachen outside-workspace candidate",
+  "status": "Follow-up after inspection of the existing results; retain original full-sample site comparisons",
+  "sample": "Same 21 complete participants, original motion and common-coverage gates; no additional FD covariate or outcome-driven exclusion",
+  "role_families": {
+    "gateways_two": ["gateways_FPN", "gateways_DAN"],
+    "roles_four": ["gateways_FPN", "broadcasters_FPN", "gateways_DAN", "broadcasters_DAN"]
+  },
+  "role_contrasts": "Main FRO change minus CTR change and separate FRO post-pre. Secondary FRO-CTR and OCC-CTR jointly corrected over both sites (4 gateway tests or 8 role tests). Repeat fixed stricter coverage and lag-2 variants. No change to a one-sided test after inspecting signs.",
+  "workspace_composition": "New TMS baseline workspace from participant-averaged FRO/CTR pretreatment synergy/redundancy strengths, then group mean and sign of rank difference, using the unchanged production definition. Compare with the frozen full and coverage-intersected HCP/Yousefi mask; 2000 participant bootstraps. Report both fraction of each network inside workspace and fraction of workspace belonging to each network. Also save four condition maps. No HCP/psychedelic reanalysis and no claim that the frozen mask and its source publication are independent replications.",
+  "outside_workspace": "Aachen candidate is total source synergy str+stx+sty+sts, not Phi. Extract that plus Phi and PhiR over outside-outside pairs, family of three; main FRO-CTR and separate FRO-only pre-post. Also show inside and outside-minus-inside descriptively. Retain original two-test Aachen-motivated results unchanged. Use main/strict-coverage/lag2 variants and joint six-test secondary active-site comparison.",
+  "outlier_audit": "Outcome distributions, paired counts, baseline/post scatter, continuous role ranks, matched-scan QC benchmarks, FD/DVARS traces, denoised/deconvolved signal carpets, common-coverage spatial views, and regeneration of saved s011 PID from released signals. Diagnostic flags are not automatic exclusion rules. Preserve all 21 people.",
+  "inference": "Two-sided exact joint sign flips with maximum absolute t per named family, marginal 95% t intervals. Frontal-only change does not identify a site-specific or sham-controlled treatment effect.",
+  "normalization": "Raw PID only; PC ratios and within-workspace ranks are not conditional-null PID normalization."
+}

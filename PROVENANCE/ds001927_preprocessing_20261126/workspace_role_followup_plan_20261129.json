@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-29",
+  "scope": "User-requested exploratory broadcaster/gateway follow-up after the first raw PID results; specified before extracting these role outcomes",
+  "source": "Yousefi bioRxiv 10.64898/2026.09.28.755172v1, local XML s2a/s5d/s5e/s5f and frozen publication notebook cell 2",
+  "definitions": "Persistent synergy sts and redundancy rtr; participation coefficients across the eight fixed atlas modules; ranks among coverage-eligible frozen HCP workspace regions only. Positive synergy-PC minus redundancy-PC rank is gateway, negative is broadcaster, zero is neither.",
+  "unit": "One participant, with explicit subject/site/pre-post keys; never treat regions, edges or scans as independent participants",
+  "main": "FRO(post-pre) minus CTR(post-pre), same 21 participants and frozen primary50 set (347 parcels, 169 workspace parcels)",
+  "families": {
+    "total_roles": ["gateways_total", "broadcasters_total"],
+    "network_roles": "All 16 gateway/broadcaster counts over VIS, SMN, DAN, VAN, LIM, FPN, DMN, SUB; retain zero-count endpoints in the inventory",
+    "literature_signature": ["gateways_FPN", "gateways_DAN", "mean_redundancy_pc", "mean_synergy_pc"]
+  },
+  "correction": "Two-sided, exact joint participant sign flips, single-step maximum absolute t within each stated family. Report family sizes and all outcomes. Literature-signature and network-role families overlap; they are not independent corroborations.",
+  "sensitivities": "Recompute roles on the frozen primary80 set and at lag 2, with unchanged families. Also recompute all three sites on secondary50 (343 parcels/168 workspace); jointly correct FRO-CTR and OCC-CTR within the corresponding doubled families (4, 32, 8).",
+  "descriptive": "Save paired pre/post counts, available network denominators, proportions and individual role transitions. Ties are explicit; broadcaster/gateway changes are compositional. No uncorrected regional significance map.",
+  "audit": "Reconstruct primary PhiR/storage contrasts independently, compare exact p-values using directly recomputed signed sample SDs, inspect unique input hashes and IDs, and quantify paired versus hypothetical unpaired standard errors. Independently reconstruct PCs and average-tie ranks for every role scan.",
+  "comparison_limit": "The preprint used all 454 parcels and 235 workspace regions. The same definitions on reduced coverage are a methodological adaptation; compare patterns/directions and within-network proportions, not unqualified absolute count magnitudes. No HCP or psychedelic reanalysis.",
+  "normalization": "Raw information matrices only. Conditional-null normalization is pending and is not implied by PC ratios or percentile ranks."
+}

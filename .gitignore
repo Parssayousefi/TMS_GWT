@@ -84,5 +84,49 @@ pipeline/tools/
 PROVENANCE/MANIFEST.tsv
 manuscript/aachen_brief_report/*.docx
 manuscript/aachen_brief_report/figures/
-!manuscript/aachen_brief_report/corrected_20261126/TMS_Corrected_Supplementary_Data.zip
-!manuscript/tms_cross_dataset_report/20261126/TMS_Cross_Dataset_Supplementary_Data.zip
+
+# One public manuscript directory; dated builds and submission data stay local.
+/manuscript/*
+!/manuscript/current/
+
+# Data tables and archives are not code. Keep only fixed public reference labels.
+**/*.csv
+**/*.tsv
+**/*.xlsx
+**/*.xls
+**/*.parquet
+**/*.feather
+**/*.sqlite
+**/*.db
+**/*.7z
+**/*.tar
+**/*.tar.gz
+!pipeline/atlases/roi_to_network_mapping.csv
+!PROVENANCE/PATCHES_paths.tsv
+!PROVENANCE/POST_COPY_EDITS.tsv
+
+# Generated dashboards embed analysis data; retain their presentation sources.
+/dashboard/*
+!/dashboard/README.md
+!/dashboard/DESIGN.md
+!/dashboard/template.html
+
+# Execution receipts, queues and per-scan QC remain local. Plans stay versioned.
+/PROVENANCE/**/*.json
+/PROVENANCE/**/*.png
+!/PROVENANCE/*PLAN*.json
+!/PROVENANCE/**/*specification*.json
+!/PROVENANCE/ds001927_preprocessing_20261126/analysis_plan_v1.json
+!/PROVENANCE/ds001927_preprocessing_20261126/qc_policy.json
+!/PROVENANCE/ds001927_preprocessing_20261126/focused_followup_20261130.json
+!/PROVENANCE/ds001927_preprocessing_20261126/workspace_role_followup_plan_20261129.json
+!/PROVENANCE/ds001927_preprocessing_20261126/age_sex_followup_20261130.json
+!/PROVENANCE/ds001927_preprocessing_20261126/fpn_participation_20261130.json
+
+# Local application state and scratch.
+**/.venv/
+**/venv/
+**/node_modules/
+**/.Rhistory
+**/.RData
+**/*.dmp

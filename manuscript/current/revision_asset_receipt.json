@@ -1,0 +1,12 @@
+{
+  "figure": "Figure S1",
+  "no_new_spatial_inference": true,
+  "sources": {
+    "output\\ds001927_focused_followup_20261130\\workspace_network_composition.csv": "7602c6079aa627657a77a11788ee9ed9dd5d4cf1edd570c9fda95328831df089",
+    "manuscript\\ds001927_brief_report\\20261130_revised\\supplementary_data\\reviewer_response\\parcel_coverage_and_workspace.csv": "2a9f29f0c354a73da0b570fa0b0ee2cb1b9f3b1b6d1f7832e3c7b9f948c770af"
+  },
+  "main_and_strict_counts": [
+    347,
+    239
+  ]
+}
