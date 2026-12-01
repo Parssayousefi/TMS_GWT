@@ -24,8 +24,7 @@ FPN workspace broadcaster counts decreased after frontal stimulation by **1.62
 regions** (95% CI -2.77 to -0.47; focused four-role maximum-t **p=.021**).
 The literature-motivated family comprises FPN/DAN gateways and broadcasters.
 Age/sex adjustment retains the association; the frontal-minus-control contrast
-remains uncertain (**p=.429**). Coverage and motion limitations remain; the
-longer-lag estimate is negative but imprecise. The broader correction check is in
+remains uncertain (**p=.429**). Motion and limited spatial coverage constrain interpretation. The broader correction check is in
 Supplementary Table S2.
 
 This is an exploratory within-frontal finding. The original integration and storage

@@ -70,8 +70,13 @@ coverage freeze. The executed notebook stores aggregate tables/figures, a numeri
 evidence catalogue and hashes under `output/manuscript_notebook/`. The Word builder
 reads these tables and figures only; it no longer supplies hard-coded statistics.
 It rejects changed inputs or notebook code until re-execution. Editable prose and
-the citation library live in `manuscript/source/`. After a prose edit, rebuild and
-export the documents, then rerun the notebook audit against the final files.
+the citation library live in `manuscript/source/`. After prose or publication-table
+edits, execute the notebook with `--rebuild-documents --document-python PATH`, where
+PATH is the bundled document-runtime Python executable. The runner recalculates
+analysis exports, fingerprints a build checkpoint, rebuilds/exports the Word files,
+and then audits them before writing a final PASS. A build checkpoint alone is not
+a successful publication audit. This ordering keeps the notebook authoritative
+without requiring old document contents to match newly selected table rows.
 
 `setup/build_ds001927_manuscript_documents.py` accepts `TMS_MANUSCRIPT_OUT`.
 Word layout is checked using the render/rasterization helpers when content or

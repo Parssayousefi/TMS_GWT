@@ -32,3 +32,8 @@ Publication outputs in this notebook are the deliberate exception to the policy
 against committing generated study data. Raw data, individual tables, arrays and
 complete execution manifests remain ignored under `data/` and `output/`.
 Earlier project notebooks are preserved in `archive/notebooks_20261130/`.
+
+To rebuild edited manuscript text or table selections during execution, add
+`--rebuild-documents --document-python PATH` to the runner command, supplying the
+bundled document-runtime Python executable. Analysis and figure cells finish first;
+the Word documents are then rebuilt and numerically audited in the same run.

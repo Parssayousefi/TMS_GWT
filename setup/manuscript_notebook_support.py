@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import math
+import os
 
 
 def notebook_source_hash(notebook):
@@ -131,4 +132,23 @@ def verify_notebook_release(root, check_inputs=True, check_manuscript=False):
     verify(receipt['output_sha256'])
     if check_manuscript:
         verify(receipt['manuscript_sha256'])
+    return receipt
+
+
+def verify_document_inputs(root):
+    """Allow a build between completed analysis cells and the final document audit.
+
+    Ordinary builds require a completed notebook. A notebook-directed rebuild
+    instead validates its just-written analysis checkpoint; publication still
+    requires the final full notebook/manuscript audit to pass.
+    """
+    if os.environ.get('TMS_NOTEBOOK_ANALYSIS_READY') != '1':
+        return verify_notebook_release(root)
+    root = Path(root)
+    receipt = json.loads((root/'output/manuscript_notebook/analysis_ready.json').read_text())
+    assert receipt['status'] == 'ANALYSIS_READY'
+    assert receipt['notebook_source_sha256'] == notebook_source_hash(root/'notebooks/Manuscript_Analysis.ipynb')
+    for entries in (receipt['input_sha256'], receipt['output_sha256']):
+        for name, digest in entries.items():
+            assert hashlib.sha256((root/name).read_bytes()).hexdigest() == digest, 'Changed build input: '+name
     return receipt

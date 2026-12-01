@@ -2,7 +2,6 @@ param([string]$DocumentRoot = 'D:\projects\TMS_GWT\output\manuscript_build')
 $ErrorActionPreference = 'Stop'
 $taskRoot = $DocumentRoot
 $taskPairs = @(
-    @('TMS_Workspace_Brief_Report_APA.docx','apa'),
     @('TMS_Workspace_Brief_Report_Frontiers.docx','frontiers'),
     @('TMS_Workspace_Supplement.docx','supplement')
 )

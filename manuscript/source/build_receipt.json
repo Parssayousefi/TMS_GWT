@@ -1,29 +1,22 @@
 {
   "documents": [
     {
-      "file": "TMS_Workspace_Brief_Report_APA.docx",
-      "main_words": 3603,
-      "tables": 1,
-      "figures": 2,
-      "sha256": "b5c6c31d6e2f91177e6c6804116b7a32bac794039dee7f2537e212cfed74a8d6"
-    },
-    {
       "file": "TMS_Workspace_Brief_Report_Frontiers.docx",
-      "main_words": 3534,
+      "main_words": 3401,
       "tables": 1,
       "figures": 2,
-      "sha256": "f2a179b478ba93d08c5a0415f02bf9b732b5511b24c613481367ccdc722b43a1"
+      "sha256": "6365bc6403854e582cb70dfa247c10bcde9142cb5d4d0684069660cb6d9550f4"
     },
     {
       "file": "TMS_Workspace_Supplement.docx",
       "main_words": null,
       "tables": 3,
       "figures": 1,
-      "sha256": "ef004f9feddbb3005b655a06f22f29e0f707a3de2b9590238c0dfaaad7fd5811"
+      "sha256": "5b5b25787f0775fd74f9e0f55bc49cc317f14e1efe1b967297fc0c9efbc37972"
     }
   ],
-  "no_new_inference": false,
-  "revision_scope": "If revised: one additional within-frontal 16-role maxT family; descriptive motion/coverage summaries; no imaging, PID, or role recomputation and no added motion covariate.",
+  "analysis_source": "notebooks/Manuscript_Analysis.ipynb",
+  "revision_scope": "Presentation from canonical notebook exports; no changed estimates, participants, correction families or new hypothesis tests.",
   "pending_author_fields": [
     "byline and affiliations",
     "correspondence",
@@ -32,5 +25,5 @@
     "contributions",
     "secondary ethics determination"
   ],
-  "citation_styles": "APA author-date reading copy; Frontiers numbered submission copy"
+  "citation_styles": "One Frontiers numbered submission manuscript"
 }

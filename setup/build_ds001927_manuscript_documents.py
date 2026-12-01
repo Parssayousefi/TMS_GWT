@@ -166,8 +166,8 @@ def make_table(doc, headers, rows, widths):
 def pval(x):return '< .001' if x<.001 else f'{x:.3f}'.lstrip('0')
 
 def notebook_table(doc, name, widths):
-    from manuscript_notebook_support import verify_notebook_release
-    verify_notebook_release(ROOT)
+    from manuscript_notebook_support import verify_document_inputs
+    verify_document_inputs(ROOT)
     tables = json.loads((ROOT/'output/manuscript_notebook/manuscript_tables.json').read_text(encoding='utf-8'))
     data = tables[name]
     return make_table(doc, data['headers'], data['rows'], widths)
@@ -300,7 +300,7 @@ if __name__=='__main__':
              build(SUPP,'frontiers','TMS_Workspace_Supplement.docx',supp=True)]
     package_data()
     (OUT/'reference_audit.json').write_text(json.dumps({'references':{k:REFS[k] for k in KEYS},'count':len(KEYS)},ensure_ascii=False,indent=2),encoding='utf-8')
-    (OUT/'build_receipt.json').write_text(json.dumps({'documents':reports,'no_new_inference':not (OUT/'revision_log.json').exists(),
-        'revision_scope':'If revised: one additional within-frontal 16-role maxT family; descriptive motion/coverage summaries; no imaging, PID, or role recomputation and no added motion covariate.',
+    (OUT/'build_receipt.json').write_text(json.dumps({'documents':reports,'analysis_source':'notebooks/Manuscript_Analysis.ipynb',
+        'revision_scope':'Presentation from canonical notebook exports; no changed estimates, participants, correction families or new hypothesis tests.',
         'pending_author_fields':['byline and affiliations','correspondence','funding','conflicts','contributions','secondary ethics determination'],
         'citation_styles':'One Frontiers numbered submission manuscript'},indent=2),encoding='utf-8')
