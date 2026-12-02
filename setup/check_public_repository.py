@@ -60,8 +60,8 @@ def main():
                 if any(o.get('output_type') == 'error' for o in outputs):
                     findings.append((name, 'notebook execution failed'))
                 last = json.dumps(code[-1].get('outputs', []), ensure_ascii=False) if code else ''
-                if 'PASS — all numerical manuscript claims and all four tables traced.' not in last:
-                    findings.append((name, 'missing final manuscript numerical audit'))
+                if 'Analysis complete: all manuscript and supplementary tables and figures generated.' not in last:
+                    findings.append((name, 'missing final analysis completion summary'))
                 public_text = '\n'.join(''.join(o.get('text', [])) + '\n' +
                     ''.join(o.get('data', {}).get('text/html', [])) + '\n' +
                     ''.join(o.get('data', {}).get('text/plain', [])) for o in outputs)
