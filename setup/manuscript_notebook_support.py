@@ -47,13 +47,13 @@ def read_docx_tables(docx_path):
 
 
 def verify_word_tables(root, tables):
-    """Verify all four manuscript/supplement Word tables cell-by-cell against notebook exports."""
+    """Verify all five manuscript/supplement Word tables cell-by-cell against notebook exports."""
     root = Path(root)
     records = []
     used_tables = set()
     doc_specs = [
         ('Manuscript.docx', ['Table1']),
-        ('Supplement.docx', ['TableS1', 'TableS2', 'TableS3']),
+        ('Supplement.docx', ['TableS1', 'TableS2', 'TableS3', 'TableS4']),
     ]
     for filename, expected_names in doc_specs:
         extracted = read_docx_tables(root / 'manuscript' / filename)

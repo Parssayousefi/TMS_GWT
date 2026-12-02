@@ -37,7 +37,7 @@ The downloader is `setup/download_ds001927.py`. The
 6. The notebook checks the saved extraction, independently recalculates the
    MATLAB/Python validation discrepancy, and audits the final Word files against
    its calculated values. Every numerical paragraph is mapped to evidence IDs;
-   all four tables must match exactly. Settings and external literature numbers
+   all five tables must match exactly. Settings and external literature numbers
    are explicitly distinguished from estimates calculated here.
 
 Install `requirements-notebook.txt` in the scientific Python environment before

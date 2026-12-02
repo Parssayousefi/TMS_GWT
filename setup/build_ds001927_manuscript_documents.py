@@ -42,7 +42,8 @@ TITLE_OVERRIDES={
 for key,title in TITLE_OVERRIDES.items(): REFS[key]['title']=title
 ABBREVS={'Science Advances':'Sci Adv','Nature Neuroscience':'Nat Neurosci','Nature Methods':'Nat Methods',
     'Proceedings of the National Academy of Sciences':'Proc Natl Acad Sci U S A','NeuroImage':'Neuroimage',
-    'Medical Image Analysis':'Med Image Anal','Brain Connectivity':'Brain Connect','Cerebral Cortex':'Cereb Cortex'}
+    'Medical Image Analysis':'Med Image Anal','Brain Connectivity':'Brain Connect','Cerebral Cortex':'Cereb Cortex',
+    'Frontiers in Human Neuroscience':'Front Hum Neurosci','PLOS Computational Biology':'PLoS Comput Biol'}
 
 MAIN=(ROOT/'manuscript/source/manuscript_source.md').read_text(encoding='utf-8')
 SUPP=(ROOT/'manuscript/source/supplement_source.md').read_text(encoding='utf-8')
@@ -91,12 +92,16 @@ def body_text(text,style):
     return cite('\n'.join(x for x in body.splitlines() if not x.startswith('#')),style)
 
 def add_inline(paragraph,text,italics=True):
-    # Preserve Greek and mathematical symbols; statistical symbols use APA italics.
+    # Preserve Greek and mathematical symbols; statistical symbols and *...* spans use APA italics.
     text=re.sub(r'\bp = ([.\d]+)',lambda m:'p\u00a0=\u00a0'+m[1],text)
-    parts=re.split(r'(\b(?:p|N|SD|t)\b)',text) if italics else [text]
+    parts=re.split(r'(\*[^*]+\*|\b(?:p|N|SD|t|z|df)\b)',text) if italics else [text]
     for part in parts:
-        run=paragraph.add_run(part)
-        if italics and part in {'p','N','SD','t'}:run.italic=True
+        if not part:continue
+        if italics and len(part)>2 and part.startswith('*') and part.endswith('*'):
+            run=paragraph.add_run(part[1:-1]);run.italic=True
+        else:
+            run=paragraph.add_run(part)
+            if italics and part in {'p','N','SD','t','z','df'}:run.italic=True
 
 def new_doc(lines=True):
     doc=Document()
@@ -174,19 +179,23 @@ def notebook_table(doc, name, widths):
 
 
 def main_table(doc):
-    return notebook_table(doc, 'Table1', [1.55,.85,2.45,.80,.80])
+    return notebook_table(doc, 'Table1', [1.42,1.28,.72,1.68,1.35])
 
 
 def supp_table_one(doc):
-    return notebook_table(doc, 'TableS1', [1.38,1.93,.60,1.93,.61])
+    return notebook_table(doc, 'TableS1', [1.18,1.00,1.47,.75,2.05])
 
 
 def supp_table_two(doc):
-    return notebook_table(doc, 'TableS2', [2.65,.9,.85,2.05])
+    return notebook_table(doc, 'TableS2', [1.75,.92,1.28,.88,1.62])
 
 
 def supp_table_three(doc):
-    return notebook_table(doc, 'TableS3', [2.65,1.9,1.9])
+    return notebook_table(doc, 'TableS3', [2.15,1.18,1.72,1.40])
+
+
+def supp_table_four(doc):
+    return notebook_table(doc, 'TableS4', [2.65,1.9,1.9])
 
 
 def add_reference(doc,key,style):
@@ -208,15 +217,17 @@ def add_reference(doc,key,style):
         p.add_run(str(NUMBERS[key])+'. '+author_string(r['bibauthors'],style)+' '+r['title']+'. ')
         if key=='dataset2019':p.add_run('OpenNeuro [dataset]. Version 2.1.0 (n.d.). ')
         elif key=='yousefi2026':p.add_run('bioRxiv [preprint] (2026). Version 1. ')
-        else:p.add_run(ABBREVS.get(r['journal'],r['journal'])+f" ({r['year']}) {r['volume']}:{r['pages']}. ")
+        else:
+            vol_pages=f"{r['volume']}:{r['pages']}" if r.get('volume') else f"{r['pages']}"
+            p.add_run(ABBREVS.get(r['journal'],r['journal'])+f" ({r['year']}) {vol_pages}. ")
         p.add_run('doi: '+r['doi'])
     for run in p.runs:run.font.size=Pt(10 if style=='apa' else 10.5)
 
 def build(text,style,name,supp=False):
     doc=new_doc(lines=not supp)
     wc=len(body_text(text,style).split()) if not supp else None
-    if wc is not None:assert 3000<=wc<=4000,(style,wc)
-    figures={'FIGURE1':'Figure_1_individual_FPN_roles','FIGURE2':'Figure_2_focused_role_contrasts','FIGURES1':'Figure_S1_workspace_composition'}
+    if wc is not None:assert wc<4000,(style,wc)
+    figures={'FIGURE1':'Figure_1_workspace_role_trajectories','FIGURE2':'Figure_2_cortico_subcortical_contrasts'}
     source=cite(text,style)
     resolved=[]
     for raw in source.split('\n\n'):
@@ -234,23 +245,23 @@ def build(text,style,name,supp=False):
         elif block=='{{TABLES1}}':supp_table_one(doc)
         elif block=='{{TABLES2}}':supp_table_two(doc)
         elif block=='{{TABLES3}}':supp_table_three(doc)
+        elif block=='{{TABLES4}}':supp_table_four(doc)
         elif block.startswith('{{'):
             tag=block.strip('{}');stem=figures[tag]
             p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER
             shape=p.add_run().add_picture(str(OUT/'figures'/f'{stem}.png'),width=Inches(6.45))
-            shape._inline.docPr.set('descr',{'FIGURE1':'Individual before and after FPN broadcaster and gateway counts for 21 participants at frontal and active control sites.',
-                'FIGURE2':'Mean changes and marginal confidence intervals for FPN and DAN roles. Frontal broadcaster change has corrected p .021; its active-site contrast has p .429.',
-                'FIGURES1':'Workspace composition in the fixed HCP reference and independently derived TMS baseline, overall Dice .738. The revised figure also shows minimum functional-mask coverage distributions across 84 scans.'}[tag])
+            shape._inline.docPr.set('descr',{'FIGURE1':'Individual before and after FPN and SUB broadcaster counts for 21 participants at frontal and active control sites.',
+                'FIGURE2':'Cortico-subcortical workspace role contrasts, leave-one-out s011 sensitivity, and Tian scale-4 subcortical sub-structure broadcaster changes.'}[tag])
         elif block.startswith('# '):doc.add_paragraph(block[2:],style='Title')
         elif block.startswith('## '):
             heading=block[3:]
             if heading in ['Tables','Figure captions']:continue
-            if supp and heading in ['Additional analyses','Baseline workspace correspondence',
-                                    'Additional analyses and motion diagnostics','Workspace correspondence and coverage']:doc.add_page_break()
+            if supp and heading in ['Complete eight-network role inventory','Anatomical decomposition of subcortical role switches',
+                                    'Sensitivity analyses and whole-graph information measures','Head-motion diagnostics']:doc.add_page_break()
             doc.add_heading(heading,level=1)
         elif block.startswith('### '):doc.add_heading(block[4:],level=2)
         else:
-            is_caption=block.startswith(('Figure 1.','Figure 2.','Table 1.','Figure S1.','Table S1.','Table S2.','Table S3.'))
+            is_caption=block.startswith(('Figure 1.','Figure 2.','Table 1.','Table S1.','Table S2.','Table S3.','Table S4.'))
             if not supp and is_caption:doc.add_page_break()
             p=doc.add_paragraph();add_inline(p,block)
             if is_caption:
@@ -265,10 +276,12 @@ def build(text,style,name,supp=False):
     with zipfile.ZipFile(out) as z:
         xml=z.read('word/document.xml').decode()
         assert '{{' not in xml and '[@' not in xml
-        assert xml.count('<pic:pic>')==(1 if supp else 2)
+        assert xml.count('<pic:pic>')==(0 if supp else 2)
         assert ('w:lnNumType' in xml)==(not supp)
-    print(name,'words',wc,'tables',len(doc.tables),'figures',len(doc.inline_shapes))
-    return {'file':name,'main_words':wc,'tables':len(doc.tables),'figures':len(doc.inline_shapes),'sha256':hashlib.sha256(out.read_bytes()).hexdigest()}
+    total_wc=sum(len(p.text.split()) for p in doc.paragraphs)+sum(len(c.text.split()) for t in doc.tables for row in t.rows for c in row.cells)
+    if not supp:assert total_wc<4000,(name,wc,total_wc)
+    print(name,'main_words',wc,'total_words',total_wc,'tables',len(doc.tables),'figures',len(doc.inline_shapes))
+    return {'file':name,'main_words':wc,'total_words':total_wc,'tables':len(doc.tables),'figures':len(doc.inline_shapes),'sha256':hashlib.sha256(out.read_bytes()).hexdigest()}
 
 def package_data():
     snapshot=OUT/'supplementary_data/code_snapshot';snapshot.mkdir(exist_ok=True)

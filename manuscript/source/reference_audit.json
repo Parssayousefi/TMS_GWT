@@ -1,19 +1,25 @@
 {
   "references": {
-    "mashour2020": {
+    "luppi2022": {
       "bibauthors": [
-        "Mashour, George A.",
-        "Roelfsema, Pieter",
-        "Changeux, Jean-Pierre",
-        "Dehaene, Stanislas"
+        "Luppi, Andrea I.",
+        "Mediano, Pedro A. M.",
+        "Rosas, Fernando E.",
+        "Holland, Negin",
+        "Fryer, Tim D.",
+        "O’Brien, John T.",
+        "Rowe, James B.",
+        "Menon, David K.",
+        "Bor, Daniel",
+        "Stamatakis, Emmanuel A."
       ],
-      "title": "Conscious processing and the global neuronal workspace hypothesis",
-      "journal": "Neuron",
-      "year": 2020,
-      "volume": "105",
-      "pages": "776–798",
-      "doi": "10.1016/j.neuron.2020.01.026",
-      "issue": "5"
+      "title": "A synergistic core for human brain evolution and cognition",
+      "journal": "Nature Neuroscience",
+      "year": 2022,
+      "volume": "25",
+      "pages": "771–782",
+      "doi": "10.1038/s41593-022-01070-0",
+      "issue": "6"
     },
     "mediano2025": {
       "authors": [
@@ -42,26 +48,20 @@
       "doi": "10.1073/pnas.2423297122",
       "url": "https://doi.org/10.1073/pnas.2423297122"
     },
-    "luppi2022": {
+    "mashour2020": {
       "bibauthors": [
-        "Luppi, Andrea I.",
-        "Mediano, Pedro A. M.",
-        "Rosas, Fernando E.",
-        "Holland, Negin",
-        "Fryer, Tim D.",
-        "O’Brien, John T.",
-        "Rowe, James B.",
-        "Menon, David K.",
-        "Bor, Daniel",
-        "Stamatakis, Emmanuel A."
+        "Mashour, George A.",
+        "Roelfsema, Pieter",
+        "Changeux, Jean-Pierre",
+        "Dehaene, Stanislas"
       ],
-      "title": "A synergistic core for human brain evolution and cognition",
-      "journal": "Nature Neuroscience",
-      "year": 2022,
-      "volume": "25",
-      "pages": "771–782",
-      "doi": "10.1038/s41593-022-01070-0",
-      "issue": "6"
+      "title": "Conscious processing and the global neuronal workspace hypothesis",
+      "journal": "Neuron",
+      "year": 2020,
+      "volume": "105",
+      "pages": "776–798",
+      "doi": "10.1016/j.neuron.2020.01.026",
+      "issue": "5"
     },
     "luppi2024": {
       "authors": [
@@ -138,6 +138,50 @@
       "pages": "version 1",
       "doi": "10.64898/2026.09.28.755172v1",
       "url": "https://doi.org/10.64898/2026.09.28.755172v1"
+    },
+    "preller2018": {
+      "bibauthors": [
+        "Preller, Katrin H.",
+        "Burt, Joshua B.",
+        "Ji, Jie Lisa",
+        "Schleifer, Charles H.",
+        "Adkinson, Brendan D.",
+        "Stämpfli, Philipp",
+        "Seifritz, Erich",
+        "Repovs, Grega",
+        "Krystal, John H.",
+        "Murray, John D.",
+        "Vollenweider, Franz X.",
+        "Anticevic, Alan"
+      ],
+      "title": "Changes in global and thalamic brain connectivity in LSD-induced altered states of consciousness are attributable to the 5-HT2A receptor",
+      "journal": "eLife",
+      "year": 2018,
+      "volume": "7",
+      "pages": "e35082",
+      "doi": "10.7554/eLife.35082",
+      "issue": ""
+    },
+    "alkhasli2019": {
+      "authors": [
+        "Alkhasli I",
+        "Sakreida K",
+        "Mottaghy FM",
+        "Binkofski F"
+      ],
+      "bibauthors": [
+        "Alkhasli, Isabel",
+        "Sakreida, Katrin",
+        "Mottaghy, Felix M.",
+        "Binkofski, Ferdinand"
+      ],
+      "title": "Modulation of Fronto-Striatal Functional Connectivity Using Transcranial Magnetic Stimulation",
+      "journal": "Frontiers in Human Neuroscience",
+      "year": 2019,
+      "volume": "13",
+      "pages": "190",
+      "doi": "10.3389/fnhum.2019.00190",
+      "url": "https://doi.org/10.3389/fnhum.2019.00190"
     },
     "castrillon2020": {
       "bibauthors": [
@@ -217,6 +261,29 @@
       "pages": "111-116",
       "doi": "10.1038/s41592-018-0235-4",
       "url": "https://doi.org/10.1038/s41592-018-0235-4"
+    },
+    "power2012": {
+      "authors": [
+        "Power JD",
+        "Barnes KA",
+        "Snyder AZ",
+        "Schlaggar BL",
+        "Petersen SE"
+      ],
+      "bibauthors": [
+        "Power, Jonathan D.",
+        "Barnes, Kelly A.",
+        "Snyder, Abraham Z.",
+        "Schlaggar, Bradley L.",
+        "Petersen, Steven E."
+      ],
+      "title": "Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion",
+      "journal": "NeuroImage",
+      "year": 2012,
+      "volume": "59",
+      "pages": "2142-2154",
+      "doi": "10.1016/j.neuroimage.2011.10.018",
+      "url": "https://doi.org/10.1016/j.neuroimage.2011.10.018"
     },
     "whitfield2012": {
       "authors": [
@@ -331,6 +398,62 @@
       "doi": "10.1016/j.media.2013.01.003",
       "url": "https://doi.org/10.1016/j.media.2013.01.003"
     },
+    "liardi2025": {
+      "authors": [
+        "Liardi A",
+        "Rosas FE",
+        "Carhart-Harris RL",
+        "Blackburne G",
+        "Bor D",
+        "Mediano PAM"
+      ],
+      "bibauthors": [
+        "Liardi, Alberto",
+        "Rosas, Fernando E.",
+        "Carhart-Harris, Robin L.",
+        "Blackburne, George",
+        "Bor, Daniel",
+        "Mediano, Pedro A. M."
+      ],
+      "title": "Null models for comparing information decomposition across complex systems",
+      "journal": "PLOS Computational Biology",
+      "year": 2025,
+      "volume": "21",
+      "pages": "e1013629",
+      "doi": "10.1371/journal.pcbi.1013629",
+      "url": "https://doi.org/10.1371/journal.pcbi.1013629"
+    },
+    "blackburne2026": {
+      "authors": [
+        "Blackburne G",
+        "Liardi A",
+        "Mallaroni P",
+        "McAlpine R",
+        "Carhart-Harris R",
+        "Timmermann C",
+        "Muthukumaraswamy SD",
+        "Skipper JI",
+        "Mediano PAM"
+      ],
+      "bibauthors": [
+        "Blackburne, G.",
+        "Liardi, A.",
+        "Mallaroni, P.",
+        "McAlpine, R.",
+        "Carhart-Harris, R.",
+        "Timmermann, C.",
+        "Muthukumaraswamy, S. D.",
+        "Skipper, J. I.",
+        "Mediano, P. A. M."
+      ],
+      "title": "Psychedelics restructure information in the human brain",
+      "journal": "bioRxiv [Preprint]",
+      "year": 2026,
+      "volume": "",
+      "pages": "version 2",
+      "doi": "10.64898/2026.10.01.755915v2",
+      "url": "https://doi.org/10.64898/2026.10.01.755915v2"
+    },
     "winkler2014": {
       "authors": [
         "Winkler AM",
@@ -353,30 +476,7 @@
       "pages": "381-397",
       "doi": "10.1016/j.neuroimage.2014.01.060",
       "url": "https://doi.org/10.1016/j.neuroimage.2014.01.060"
-    },
-    "preller2018": {
-      "bibauthors": [
-        "Preller, Katrin H.",
-        "Burt, Joshua B.",
-        "Ji, Jie Lisa",
-        "Schleifer, Charles H.",
-        "Adkinson, Brendan D.",
-        "Stämpfli, Philipp",
-        "Seifritz, Erich",
-        "Repovs, Grega",
-        "Krystal, John H.",
-        "Murray, John D.",
-        "Vollenweider, Franz X.",
-        "Anticevic, Alan"
-      ],
-      "title": "Changes in global and thalamic brain connectivity in LSD-induced altered states of consciousness are attributable to the 5-HT2A receptor",
-      "journal": "eLife",
-      "year": 2018,
-      "volume": "7",
-      "pages": "e35082",
-      "doi": "10.7554/eLife.35082",
-      "issue": ""
     }
   },
-  "count": 15
+  "count": 19
 }

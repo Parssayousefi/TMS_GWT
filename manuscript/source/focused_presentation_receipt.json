@@ -1,18 +1,19 @@
 {
-  "date": "2026-11-30",
-  "scope": "Editorial placement only; no new analyses or changed inferential families.",
-  "main_result_family": "FPN and DAN, gateways and broadcasters; four-role maxT.",
-  "supplementary_sensitivity": "Eight networks, gateways and broadcasters; 16-role maxT, p=.053 in Table S2.",
-  "retained_in_main": [
-    "Focused p=.021",
-    "Outcome-informed timing",
-    "Active-control contrast p=.429",
-    "Coverage/lag and motion limitations"
+  "date": "2026-12-02",
+  "scope": "Cortico-subcortical workspace role switches, Tian scale-4 subcortical sub-structure decomposition, psychedelic comparison, and s011 / Wilcoxon sensitivity bounds.",
+  "main_result_families": [
+    "FPN and DAN, gateways and broadcasters; four-role max-|t| (FPN broadcasters p = .021)",
+    "All eight canonical modules x two roles; 16-role max-|t| (SUB broadcasters p = .046, SUB gateways p = .046)"
   ],
-  "source_sha256": {
-    "manuscript_source.md": "2be0b3b001653ffc91751365a0b706e14651cf9a3cd814fabb866321ca167808",
-    "supplement_source.md": "e9b05de29774e06181cd53c58230e367ecfcf34f8b01541c298a4f4bcd9b17fc",
-    "Response_to_Reviewer.txt": "2ad2171be10a81d3dd1d0733119813d9f55b6fdbaa2ac41ecefb2cfb9fff8870",
-    "SUBMISSION_README.md": "a1a6e6c89efe497c65a141b8369f54e2d6f8410d7ad0bdcdbc7138e54aa10110"
-  }
+  "sensitivity_highlights": [
+    "Leave-one-out excluding s011 (N = 20): within-frontal 16-role FWER p <= .041; FPN broadcasters frontal-minus-control 4-role p = .010 (16-role p = .042), frontal-minus-occipital 4-role p = .041",
+    "All-N = 21 exact Wilcoxon signed-rank max-|Z|: within-frontal FPN broadcasters p = .028, SUB broadcasters p = .019, SUB gateways p = .028"
+  ],
+  "retained_in_main": [
+    "Primary N = 21 exact sign-flip inference",
+    "Dated outcome-informed chronology",
+    "Full-sample active-control contrast uncertainty (FPN p = .429, SUB p = .882) alongside N = 20 s011 sensitivity",
+    "Single-sentence whole-graph PhiR and information storage null summary",
+    "Coverage, lag, active-control, subcortical SNR, and motion limitations"
+  ]
 }

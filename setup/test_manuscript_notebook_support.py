@@ -29,16 +29,17 @@ class ManuscriptNotebookTests(unittest.TestCase):
         main_tables = read_docx_tables(ROOT / 'manuscript' / 'Manuscript.docx')
         supp_tables = read_docx_tables(ROOT / 'manuscript' / 'Supplement.docx')
         self.assertEqual(len(main_tables), 1)
-        self.assertEqual(len(supp_tables), 3)
+        self.assertEqual(len(supp_tables), 4)
 
         tables = {
             'Table1': {'headers': main_tables[0][0], 'rows': main_tables[0][1:]},
             'TableS1': {'headers': supp_tables[0][0], 'rows': supp_tables[0][1:]},
             'TableS2': {'headers': supp_tables[1][0], 'rows': supp_tables[1][1:]},
             'TableS3': {'headers': supp_tables[2][0], 'rows': supp_tables[2][1:]},
+            'TableS4': {'headers': supp_tables[3][0], 'rows': supp_tables[3][1:]},
         }
         records = verify_word_tables(ROOT, tables)
-        self.assertEqual(len(records), 4)
+        self.assertEqual(len(records), 5)
         self.assertTrue(all(r['Status'].startswith('PASS') for r in records))
 
         bad_tables = json.loads(json.dumps(tables))

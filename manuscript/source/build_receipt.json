@@ -2,17 +2,19 @@
   "documents": [
     {
       "file": "TMS_Workspace_Brief_Report_Frontiers.docx",
-      "main_words": 3401,
+      "main_words": 2206,
+      "total_words": 3576,
       "tables": 1,
       "figures": 2,
-      "sha256": "539a9df09425baa91de2e0ec730295135af54798cc9a4b778fe7f16031ce0f4d"
+      "sha256": "98bd4cece88d83630c560fefadd1e0e566c3a2b814b35e7d88dd3a9d7b29d833"
     },
     {
       "file": "TMS_Workspace_Supplement.docx",
       "main_words": null,
-      "tables": 3,
-      "figures": 1,
-      "sha256": "68ff8b8a8f5136c48e7198e0906e106ce555ec4c54f59abc7268cd6d6a98dc47"
+      "total_words": 2155,
+      "tables": 4,
+      "figures": 0,
+      "sha256": "1ea332aa191ae31307d515f6dba0d688cde4a348ccd32f9e3f2f310ddb9e9c20"
     }
   ],
   "analysis_source": "notebooks/Manuscript_Analysis.ipynb",

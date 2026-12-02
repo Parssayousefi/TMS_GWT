@@ -62,15 +62,18 @@ def main():
     if not library.exists():
         raise FileNotFoundError('The reviewed reference metadata library is required.')
     copied['source/citation_library.json'] = hashlib.sha256(library.read_bytes()).hexdigest()
+    for old in (OUT / 'figures').iterdir():
+        if old.is_file():
+            old.unlink()
     for p in (SOURCE / 'figures').iterdir():
         if p.suffix in ('.png', '.tiff'):
             shutil.copy2(p, OUT / 'figures' / p.name)
             copied['figures/' + p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
     markdown(OUT / 'Manuscript.docx', OUT / 'manuscript.md',
-             ['Figure_1_individual_FPN_roles', 'Figure_2_focused_role_contrasts'])
-    markdown(OUT / 'Supplement.docx', OUT / 'supplement.md', ['Figure_S1_workspace_composition'])
+             ['Figure_1_workspace_role_trajectories', 'Figure_2_cortico_subcortical_contrasts'])
+    markdown(OUT / 'Supplement.docx', OUT / 'supplement.md', [])
     (OUT / 'release.json').write_text(json.dumps({
-        'date': '2026-12-01', 'source': SOURCE.relative_to(ROOT).as_posix(),
+        'date': '2026-12-02', 'source': SOURCE.relative_to(ROOT).as_posix(),
         'scope': 'One final Frontiers manuscript, its supplement and supporting files; no participant data archives.',
         'sha256': copied, 'docx_copied_without_modification': True,
         'author_declarations_pending': True,

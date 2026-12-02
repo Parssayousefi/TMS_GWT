@@ -1,119 +1,15 @@
 {
-  "source_sha256": "d2a829665ca8dfea1cca71c1efde2045b7be36d05f4a7d3ebb02c9a2a95c3052",
-  "changes": [
-    {
-      "paragraph": "Psychedelics alter the distribution",
-      "old_words": 212,
-      "new_words": 219
-    },
-    {
-      "paragraph": "The literature motivates a directional expectation",
-      "old_words": 95,
-      "new_words": 64
-    },
-    {
-      "paragraph": "We analyzed OpenNeuro dataset",
-      "old_words": 87,
-      "new_words": 114
-    },
-    {
-      "paragraph": "CONN denoising included",
-      "old_words": 80,
-      "new_words": 112
-    },
-    {
-      "paragraph": "To avoid interpreting missing signal",
-      "old_words": 82,
-      "new_words": 103
-    },
-    {
-      "paragraph": "We estimated Gaussian minimum-mutual-information",
-      "old_words": 113,
-      "new_words": 105
-    },
-    {
-      "paragraph": "For each participant, the main experimental contrast",
-      "old_words": 101,
-      "new_words": 123
-    },
-    {
-      "paragraph": "The broader eight-network role inventory",
-      "old_words": 110,
-      "new_words": 101
-    },
-    {
-      "paragraph": "Numerical validation compared",
-      "old_words": 70,
-      "new_words": 56
-    },
-    {
-      "paragraph": "Within the frontal session, mean FPN broadcaster",
-      "old_words": 104,
-      "new_words": 117
-    },
-    {
-      "paragraph": "Age and sex adjustment retained",
-      "old_words": 118,
-      "new_words": 156
-    },
-    {
-      "paragraph": "This exploratory reanalysis identified fewer",
-      "old_words": 105,
-      "new_words": 76
-    },
-    {
-      "paragraph": "The distinction between counts, participation",
-      "old_words": 108,
-      "new_words": 79
-    },
-    {
-      "paragraph": "The size of the candidate effect",
-      "old_words": 100,
-      "new_words": 63
-    },
-    {
-      "paragraph": "The relation to Yousefi et al.",
-      "old_words": 114,
-      "new_words": 84
-    },
-    {
-      "paragraph": "The original connectivity analysis offers",
-      "old_words": 99,
-      "new_words": 68
-    },
-    {
-      "paragraph": "The receptor interpretation requires",
-      "old_words": 108,
-      "new_words": 64
-    },
-    {
-      "paragraph": "The active-control condition materially",
-      "old_words": 111,
-      "new_words": 65
-    },
-    {
-      "paragraph": "Spatial coverage and temporal scale",
-      "old_words": 104,
-      "new_words": 79
-    },
-    {
-      "paragraph": "Several additional limits define",
-      "old_words": 114,
-      "new_words": 88
-    },
-    {
-      "paragraph": "For the intersection of psychedelic medicine",
-      "old_words": 101,
-      "new_words": 50
-    },
-    {
-      "paragraph": "For subsequent work, the useful target",
-      "old_words": 110,
-      "new_words": 63
-    }
+  "date": "2026-12-02",
+  "title": "Cortico-subcortical redistribution of global workspace roles after frontal magnetic stimulation",
+  "sections_revised": [
+    "Title and Abstract",
+    "Introduction (OCAR framing, GNWT + PhiID, Luppi/Yousefi taxonomy, Preller thalamocortical and Alkhasli/Castrillon fronto-striato-thalamic background)",
+    "Method (ds001927, preprocessing/denoising/rsHRF, 347-ROI graph & 169-ROI HCP workspace, PhiID & role taxonomy, exact sign-flip + Tian-S4 + s011/Wilcoxon sensitivity)",
+    "Results (concise baseline validation & single-sentence whole-graph nulls; reciprocal FPN & SUB switches; Tian-S4 thalamic/striatal/hippocampal breakdown & PCs; site contrasts & s011/Wilcoxon sensitivities)",
+    "Discussion (cortico-subcortical synthesis, rank vs continuous PC mechanics, fronto-striato-thalamic DCM integration, contrast with classic 5-HT2A psychedelics, methodological constraints)",
+    "Tables & Figures (redesigned Table 1, Figure 1 2x2 FPN/SUB trajectories, Figure 2 3-panel contrasts/s011/Tian-S4; Supplementary Tables S1-S4; former supplementary coverage figure removed)"
   ],
-  "numerical_policy": "Existing estimates and p values unchanged. New broader-family p and descriptive motion values are identified. Table precision intentionally reduced.",
-  "interpretation_correction": "Longer-lag uncertainty no longer treated as evidence of an effect difference.",
+  "numerical_policy": "All estimates, confidence intervals, and exact sign-flip / Wilcoxon p values computed directly from frozen scan-level and regional outputs via notebooks/Manuscript_Analysis.ipynb.",
   "pending_author_only_fields": [
     "byline and affiliations",
     "funding",

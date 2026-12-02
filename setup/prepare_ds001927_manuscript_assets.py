@@ -16,6 +16,9 @@ def main():
     verify_document_inputs(ROOT)
     source = ROOT/'output/manuscript_notebook'
     (OUT/'figures').mkdir(parents=True,exist_ok=True)
+    for old in (OUT/'figures').iterdir():
+        if old.is_file():
+            old.unlink()
     for p in (source/'figures').iterdir():
         if p.suffix in ('.png','.tiff','.pdf'):
             shutil.copy2(p,OUT/'figures'/p.name)
