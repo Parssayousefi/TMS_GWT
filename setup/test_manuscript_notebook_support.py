@@ -53,7 +53,7 @@ class ManuscriptNotebookTests(unittest.TestCase):
         self.assertTrue(nb['metadata']['manuscript_analysis']['canonical'])
 
         code_cells = [c for c in nb['cells'] if c['cell_type'] == 'code']
-        self.assertEqual(len(code_cells), 12)
+        self.assertEqual(len(code_cells), 13)
         for idx, cell in enumerate(nb['cells']):
             if idx > 0 and cell['cell_type'] == 'code':
                 self.assertEqual(nb['cells'][idx - 1]['cell_type'], 'markdown')
