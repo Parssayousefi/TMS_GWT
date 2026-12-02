@@ -130,7 +130,7 @@ def new_doc(lines=True):
         sec._sectPr.append(ln)
     foot=sec.footer.paragraphs[0];foot.alignment=WD_ALIGN_PARAGRAPH.RIGHT
     fld=OxmlElement('w:fldSimple');fld.set(qn('w:instr'),'PAGE');foot._p.append(fld)
-    cp=doc.core_properties;cp.author='';cp.last_modified_by='';cp.title='Fewer frontoparietal workspace broadcasters after frontal magnetic stimulation';cp.subject='Brief Research Report';cp.comments=''
+    cp=doc.core_properties;cp.author='';cp.last_modified_by='';cp.title='Cortico-subcortical redistribution of global workspace roles after frontal magnetic stimulation';cp.subject='Brief Research Report';cp.comments=''
     return doc
 
 def make_table(doc, headers, rows, widths):

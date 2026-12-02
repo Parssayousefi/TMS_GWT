@@ -1,4 +1,4 @@
-# Fewer frontoparietal workspace broadcasters after frontal magnetic stimulation
+# Cortico-subcortical redistribution of global workspace roles after frontal magnetic stimulation
 
 {{FRONTMATTER}}
 
