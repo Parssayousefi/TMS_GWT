@@ -43,7 +43,11 @@ for key,title in TITLE_OVERRIDES.items(): REFS[key]['title']=title
 ABBREVS={'Science Advances':'Sci Adv','Nature Neuroscience':'Nat Neurosci','Nature Methods':'Nat Methods',
     'Proceedings of the National Academy of Sciences':'Proc Natl Acad Sci U S A','NeuroImage':'Neuroimage',
     'Medical Image Analysis':'Med Image Anal','Brain Connectivity':'Brain Connect','Cerebral Cortex':'Cereb Cortex',
-    'Frontiers in Human Neuroscience':'Front Hum Neurosci','PLOS Computational Biology':'PLoS Comput Biol'}
+    'Frontiers in Human Neuroscience':'Front Hum Neurosci','PLOS Computational Biology':'PLoS Comput Biol',
+    'Nature':'Nature','Science':'Science','Journal of Neuroscience':'J Neurosci',
+    'Neuropsychopharmacology':'Neuropsychopharmacology','Clinical Neurophysiology':'Clin Neurophysiol',
+    'Frontiers in Psychology':'Front Psychol','Physical Review E':'Phys Rev E',
+    'Neuron':'Neuron','eLife':'eLife','Journal of Neurophysiology':'J Neurophysiol'}
 
 MAIN=(ROOT/'manuscript/source/manuscript_source.md').read_text(encoding='utf-8')
 SUPP=(ROOT/'manuscript/source/supplement_source.md').read_text(encoding='utf-8')
@@ -207,8 +211,10 @@ def add_reference(doc,key,style):
         if key=='dataset2019':
             p.add_run(r['title']+' (Version 2.1.0)').italic=True
             p.add_run(' [Data set]. OpenNeuro. ')
-        elif key=='yousefi2026':
+        elif key in {'yousefi2026','blackburne2026'}:
             p.add_run(r['title']).italic=True;p.add_run(' [Preprint]. bioRxiv. ')
+        elif key=='williams2010':
+            p.add_run(r['title']).italic=True;p.add_run(' [Preprint]. arXiv. ')
         else:
             p.add_run(r['title']+'. ');p.add_run(r['journal']+', '+r['volume']).italic=True
             p.add_run(('('+r['issue']+')' if r.get('issue') else '')+', '+r['pages']+'. ')
@@ -217,6 +223,8 @@ def add_reference(doc,key,style):
         p.add_run(str(NUMBERS[key])+'. '+author_string(r['bibauthors'],style)+' '+r['title']+'. ')
         if key=='dataset2019':p.add_run('OpenNeuro [dataset]. Version 2.1.0 (n.d.). ')
         elif key=='yousefi2026':p.add_run('bioRxiv [preprint] (2026). Version 1. ')
+        elif key=='blackburne2026':p.add_run('bioRxiv [preprint] (2026). Version 2. ')
+        elif key=='williams2010':p.add_run('arXiv [preprint] (2010) arXiv:1004.2515. ')
         else:
             vol_pages=f"{r['volume']}:{r['pages']}" if r.get('volume') else f"{r['pages']}"
             p.add_run(ABBREVS.get(r['journal'],r['journal'])+f" ({r['year']}) {vol_pages}. ")

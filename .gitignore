@@ -144,3 +144,4 @@ manuscript/aachen_brief_report/figures/
 **/.Rhistory
 **/.RData
 **/*.dmp
+.licenses/
