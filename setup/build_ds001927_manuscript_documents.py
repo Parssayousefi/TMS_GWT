@@ -5,6 +5,8 @@ import json
 import os
 import re
 import shutil
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape
 import zipfile
 import pandas as pd
 from docx import Document
@@ -54,6 +56,19 @@ SUPP=(ROOT/'manuscript/source/supplement_source.md').read_text(encoding='utf-8')
 KEYS=list(dict.fromkeys(re.findall(r'@([a-z]+\d+)',MAIN)))
 assert set(KEYS)<=set(REFS)
 NUMBERS={k:i+1 for i,k in enumerate(KEYS)}
+ZOTERO_GROUP_ID='6787608'
+ZOTERO_ITEM_KEYS={
+    'siegel2024':'27ZXXSHU','beynel2020':'BUZ2WS69','luppi2022':'CCK9P7XR','mediano2025':'R6EE9WE2',
+    'dehaene1998':'TJMWS5WS','mashour2020':'8TES9D45','williams2010':'VP574WUC','barrett2015':'46JDNXCI',
+    'guimera2005':'7JPI27RW','luppi2024':'REU8S39W','yousefi2026':'Y2PR4TAP','preller2018':'FKCGI4M8',
+    'preller2019':'BMQUAZZM','rossi2021':'QIFW63H4','alkhasli2019':'G4FD42CZ','strafella2001':'EPFJ2GFP',
+    'castrillon2020':'WGMDR94I','haber2010':'M22ZHDIU','dataset2019':'DPPRP476','esteban2019':'IE83G8TQ',
+    'power2012':'SZE2MVS5','whitfield2012':'QHCNZEN8','behzadi2007':'R8JXUTW7','ciric2017':'BMCTEN6D',
+    'schaefer2018':'Q5TVK98F','tian2020':'25Z8NV76','wu2013':'EQQRBBJH','liardi2025':'T6TBX7EW',
+    'blackburne2026':'BXEHFHMG','winkler2014':'77BPUKAG','wang2014':'VZ72XB3J','hwang2017':'W2TPIST2',
+    'duecker2015':'TXGBZF65',
+}
+assert set(KEYS)<=set(ZOTERO_ITEM_KEYS)
 
 def author_parts(name):
     last,first=name.split(',',1)
@@ -79,33 +94,140 @@ def apa_reference_key(key):
     year='' if r['year']=='n.d.' else str(r['year'])
     return authors, year, r['title'].casefold()
 
+def format_citation_cluster(keys, style):
+    if style=='frontiers':
+        ordered=sorted(keys,key=lambda k:NUMBERS[k])
+        return ordered,'('+', '.join(str(NUMBERS[k]) for k in ordered)+')'
+    ordered=sorted(keys,key=lambda k:REFS[k]['bibauthors'][0])
+    chunks=[]
+    for k in ordered:
+        names=REFS[k]['bibauthors']
+        authors=names[0].split(',')[0]+(' et al.' if len(names)>2 else ' & '+names[1].split(',')[0] if len(names)==2 else '')
+        chunks.append(authors+', '+str(REFS[k]['year']))
+    return ordered,'('+'; '.join(chunks)+')'
+
+def csl_item_data(key):
+    r=REFS[key]
+    authors=[{'family':last.strip(),'given':first.strip()} for last,first in (n.split(',',1) for n in r['bibauthors'])]
+    item_type='dataset' if key=='dataset2019' else 'article' if key in {'yousefi2026','blackburne2026','williams2010'} else 'article-journal'
+    data={'id':NUMBERS[key],'type':item_type,'title':r['title'],'author':authors}
+    if r['year']!='n.d.':data['issued']={'date-parts':[[int(r['year'])]]}
+    if key=='dataset2019':
+        data.update(publisher='OpenNeuro',version='Version 2.1.0',URL='https://doi.org/'+r['doi'])
+    elif key=='yousefi2026':
+        data.update(publisher='bioRxiv',version='Version 1',URL='https://doi.org/'+r['doi'])
+    elif key=='blackburne2026':
+        data.update(publisher='bioRxiv',version='Version 2',URL='https://doi.org/'+r['doi'])
+    elif key=='williams2010':
+        data.update(publisher='arXiv',number='arXiv:1004.2515',URL='https://arxiv.org/abs/1004.2515')
+    else:
+        data['container-title']=r['journal']
+        data['container-title-short']=ABBREVS.get(r['journal'],r['journal'])
+        if r.get('volume'):data['volume']=r['volume']
+        if r.get('issue'):data['issue']=r['issue']
+        if r.get('pages'):data['page']=r['pages']
+    if r.get('doi'):data['DOI']=r['doi']
+    return data
+
+def append_complex_field_start(paragraph, instr):
+    begin_el=OxmlElement('w:fldChar');begin_el.set(qn('w:fldCharType'),'begin')
+    paragraph.add_run()._r.append(begin_el)
+    instr_el=OxmlElement('w:instrText');instr_el.set(qn('xml:space'),'preserve');instr_el.text=instr
+    paragraph.add_run()._r.append(instr_el)
+    sep_el=OxmlElement('w:fldChar');sep_el.set(qn('w:fldCharType'),'separate')
+    paragraph.add_run()._r.append(sep_el)
+
+def append_complex_field_end(paragraph):
+    end_el=OxmlElement('w:fldChar');end_el.set(qn('w:fldCharType'),'end')
+    paragraph.add_run()._r.append(end_el)
+
+def add_zotero_citation(paragraph, keys, style, citation_idx):
+    ordered,display=format_citation_cluster(keys,style)
+    payload={
+        'citationID':f'zotcite{citation_idx:03d}',
+        'properties':{'formattedCitation':display,'plainCitation':display,'noteIndex':0},
+        'citationItems':[
+            {'id':NUMBERS[k],'uris':[f'http://zotero.org/groups/{ZOTERO_GROUP_ID}/items/{ZOTERO_ITEM_KEYS[k]}'],'itemData':csl_item_data(k)}
+            for k in ordered
+        ],
+        'schema':'https://github.com/citation-style-language/schema/raw/master/csl-citation.json',
+    }
+    append_complex_field_start(paragraph,' ADDIN ZOTERO_ITEM CSL_CITATION '+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+' ')
+    paragraph.add_run(display)
+    append_complex_field_end(paragraph)
+
+def inject_zotero_doc_prefs(docx_path, style):
+    """Embed ZOTERO_PREF_* custom document properties into the saved .docx package."""
+    style_id='http://www.zotero.org/styles/apa' if style=='apa' else 'http://www.zotero.org/styles/frontiers-medical-journals'
+    prefs_xml=(
+        '<data data-version="3" zotero-version="10.0.8">'
+        '<session id="tmsgwt01"/>'
+        f'<style id="{style_id}" locale="en-US" hasBibliography="1" bibliographyStyleHasBeenSet="0"/>'
+        '<prefs><pref name="fieldType" value="Field"/><pref name="automaticJournalAbbreviations" value="true"/></prefs>'
+        '</data>'
+    )
+    chunks=[prefs_xml[i:i+255] for i in range(0,len(prefs_xml),255)]
+    props_xml=(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" '
+        'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+        +''.join(f'<property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="{i+2}" name="ZOTERO_PREF_{i+1}">'
+                 f'<vt:lpwstr>{xml_escape(chunk)}</vt:lpwstr></property>' for i,chunk in enumerate(chunks))
+        +'</Properties>'
+    ).encode('utf-8')
+    ct_ns='http://schemas.openxmlformats.org/package/2006/content-types'
+    rel_ns='http://schemas.openxmlformats.org/package/2006/relationships'
+    ET.register_namespace('',ct_ns)
+    tmp_path=docx_path.with_suffix('.tmp.docx')
+    with zipfile.ZipFile(docx_path,'r') as zin,zipfile.ZipFile(tmp_path,'w',zipfile.ZIP_DEFLATED) as zout:
+        for info in zin.infolist():
+            if info.filename=='docProps/custom.xml':continue
+            raw=zin.read(info.filename)
+            if info.filename=='[Content_Types].xml':
+                root_el=ET.fromstring(raw)
+                if not any(el.get('PartName')=='/docProps/custom.xml' for el in root_el):
+                    ET.SubElement(root_el,f'{{{ct_ns}}}Override',PartName='/docProps/custom.xml',
+                                  ContentType='application/vnd.openxmlformats-officedocument.custom-properties+xml')
+                raw=ET.tostring(root_el,encoding='utf-8',xml_declaration=True)
+            elif info.filename=='_rels/.rels':
+                ET.register_namespace('',rel_ns)
+                root_el=ET.fromstring(raw)
+                custom_type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties'
+                if not any(el.get('Type')==custom_type for el in root_el):
+                    used={el.get('Id','') for el in root_el}
+                    idx=1
+                    while f'rId{idx}' in used:idx+=1
+                    ET.SubElement(root_el,f'{{{rel_ns}}}Relationship',Id=f'rId{idx}',Type=custom_type,Target='docProps/custom.xml')
+                raw=ET.tostring(root_el,encoding='utf-8',xml_declaration=True)
+            zout.writestr(info,raw)
+        zout.writestr('docProps/custom.xml',props_xml)
+    tmp_path.replace(docx_path)
+
 def cite(text, style):
-    def replacement(m):
-        keys=re.findall(r'@([a-z]+\d+)',m[0])
-        if style=='frontiers':return '('+', '.join(str(n) for n in sorted(NUMBERS[k] for k in keys))+')'
-        chunks=[]
-        for k in sorted(keys,key=lambda k:REFS[k]['bibauthors'][0]):
-            names=REFS[k]['bibauthors']
-            authors=names[0].split(',')[0]+(' et al.' if len(names)>2 else ' & '+names[1].split(',')[0] if len(names)==2 else '')
-            chunks.append(authors+', '+str(REFS[k]['year']))
-        return '('+'; '.join(chunks)+')'
-    return re.sub(r'\[@[^\]]+\]',replacement,text)
+    return re.sub(r'\[@[^\]]+\]',lambda m:format_citation_cluster(re.findall(r'@([a-z]+\d+)',m[0]),style)[1],text)
 
 def body_text(text,style):
     body=text.split('## Introduction\n',1)[1].split('## Data availability statement',1)[0]
     return cite('\n'.join(x for x in body.splitlines() if not x.startswith('#')),style)
 
-def add_inline(paragraph,text,italics=True):
+def add_inline(paragraph,text,style='frontiers',cite_state=None,italics=True):
     # Preserve Greek and mathematical symbols; statistical symbols and *...* spans use APA italics.
-    text=re.sub(r'\bp = ([.\d]+)',lambda m:'p\u00a0=\u00a0'+m[1],text)
-    parts=re.split(r'(\*[^*]+\*|\b(?:p|N|SD|t|z|df)\b)',text) if italics else [text]
-    for part in parts:
-        if not part:continue
-        if italics and len(part)>2 and part.startswith('*') and part.endswith('*'):
-            run=paragraph.add_run(part[1:-1]);run.italic=True
-        else:
-            run=paragraph.add_run(part)
-            if italics and part in {'p','N','SD','t','z','df'}:run.italic=True
+    segments=re.split(r'(\[@[^\]]+\])',text) if cite_state is not None else [text]
+    for seg in segments:
+        if not seg:continue
+        if cite_state is not None and seg.startswith('[@') and seg.endswith(']'):
+            cite_state[0]+=1
+            add_zotero_citation(paragraph,re.findall(r'@([a-z]+\d+)',seg),style,cite_state[0])
+            continue
+        seg=re.sub(r'\bp = ([.\d]+)',lambda m:'p\u00a0=\u00a0'+m[1],seg)
+        parts=re.split(r'(\*[^*]+\*|\b(?:p|N|SD|t|z|df)\b)',seg) if italics else [seg]
+        for part in parts:
+            if not part:continue
+            if italics and len(part)>2 and part.startswith('*') and part.endswith('*'):
+                run=paragraph.add_run(part[1:-1]);run.italic=True
+            else:
+                run=paragraph.add_run(part)
+                if italics and part in {'p','N','SD','t','z','df'}:run.italic=True
 
 def new_doc(lines=True):
     doc=Document()
@@ -202,11 +324,14 @@ def supp_table_four(doc):
     return notebook_table(doc, 'TableS4', [2.65,1.9,1.9])
 
 
-def add_reference(doc,key,style):
+def add_reference(doc,key,style,is_first=False,is_last=False):
     r=REFS[key];p=doc.add_paragraph();p.paragraph_format.line_spacing=1
     p.paragraph_format.space_after=Pt(3 if style=='apa' else 7)
     if style=='apa':
         p.paragraph_format.left_indent=Inches(.25);p.paragraph_format.first_line_indent=Inches(-.25)
+    if is_first:
+        append_complex_field_start(p,' ADDIN ZOTERO_BIBL {"uncited":[],"omitted":[],"custom":[]} CSL_BIBLIOGRAPHY ')
+    if style=='apa':
         p.add_run(author_string(r['bibauthors'],style)+f" ({r['year']}). ")
         if key=='dataset2019':
             p.add_run(r['title']+' (Version 2.1.0)').italic=True
@@ -229,6 +354,8 @@ def add_reference(doc,key,style):
             vol_pages=f"{r['volume']}:{r['pages']}" if r.get('volume') else f"{r['pages']}"
             p.add_run(ABBREVS.get(r['journal'],r['journal'])+f" ({r['year']}) {vol_pages}. ")
         p.add_run('doi: '+r['doi'])
+    if is_last:
+        append_complex_field_end(p)
     for run in p.runs:run.font.size=Pt(10 if style=='apa' else 10.5)
 
 def build(text,style,name,supp=False):
@@ -236,7 +363,8 @@ def build(text,style,name,supp=False):
     wc=len(body_text(text,style).split()) if not supp else None
     if wc is not None:assert wc<4000,(style,wc)
     figures={'FIGURE1':'Figure_1_workspace_role_trajectories','FIGURE2':'Figure_2_cortico_subcortical_contrasts'}
-    source=cite(text,style)
+    cite_state=[0]
+    source=cite(text,style) if supp else text
     resolved=[]
     for raw in source.split('\n\n'):
         block=raw.strip()
@@ -248,7 +376,7 @@ def build(text,style,name,supp=False):
                 for run in p.runs:run.font.size=Pt(10.5)
         elif block=='{{REFERENCES}}':
             order=sorted(KEYS,key=apa_reference_key) if style=='apa' else KEYS
-            for key in order:add_reference(doc,key,style)
+            for idx,key in enumerate(order):add_reference(doc,key,style,is_first=(idx==0),is_last=(idx==len(order)-1))
         elif block=='{{TABLE1}}':main_table(doc)
         elif block=='{{TABLES1}}':supp_table_one(doc)
         elif block=='{{TABLES2}}':supp_table_two(doc)
@@ -271,7 +399,7 @@ def build(text,style,name,supp=False):
         else:
             is_caption=block.startswith(('Figure 1.','Figure 2.','Table 1.','Table S1.','Table S2.','Table S3.','Table S4.'))
             if not supp and is_caption:doc.add_page_break()
-            p=doc.add_paragraph();add_inline(p,block)
+            p=doc.add_paragraph();add_inline(p,block,style=style,cite_state=(None if supp else cite_state))
             if is_caption:
                 p.paragraph_format.keep_with_next=True
                 for run in p.runs:run.font.size=Pt(10.5)
@@ -281,11 +409,17 @@ def build(text,style,name,supp=False):
                 for run in p.runs:run.font.size=Pt(10.5)
         resolved.append(block)
     out=OUT/name;doc.save(out)
+    if not supp:
+        inject_zotero_doc_prefs(out,style)
     with zipfile.ZipFile(out) as z:
         xml=z.read('word/document.xml').decode()
         assert '{{' not in xml and '[@' not in xml
         assert xml.count('<pic:pic>')==(0 if supp else 2)
         assert ('w:lnNumType' in xml)==(not supp)
+        if not supp:
+            assert xml.count('ADDIN ZOTERO_ITEM CSL_CITATION')==cite_state[0]==56
+            assert xml.count('ADDIN ZOTERO_BIBL')==1
+            assert 'docProps/custom.xml' in z.namelist() and b'ZOTERO_PREF_1' in z.read('docProps/custom.xml')
     total_wc=sum(len(p.text.split()) for p in doc.paragraphs)+sum(len(c.text.split()) for t in doc.tables for row in t.rows for c in row.cells)
     if not supp:assert total_wc<4000,(name,wc,total_wc)
     print(name,'main_words',wc,'total_words',total_wc,'tables',len(doc.tables),'figures',len(doc.inline_shapes))
