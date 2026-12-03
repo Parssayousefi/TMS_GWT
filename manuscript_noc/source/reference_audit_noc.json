@@ -1,0 +1,780 @@
+{
+  "references": {
+    "dehaene1998": {
+      "authors": [
+        "Dehaene S",
+        "Kerszberg M",
+        "Changeux JP"
+      ],
+      "bibauthors": [
+        "Dehaene, Stanislas",
+        "Kerszberg, Michel",
+        "Changeux, Jean-Pierre"
+      ],
+      "title": "A neuronal model of a global workspace in effortful cognitive tasks",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 1998,
+      "volume": "95",
+      "pages": "14529-14534",
+      "doi": "10.1073/pnas.95.24.14529",
+      "url": "https://doi.org/10.1073/pnas.95.24.14529"
+    },
+    "mashour2020": {
+      "bibauthors": [
+        "Mashour, George A.",
+        "Roelfsema, Pieter",
+        "Changeux, Jean-Pierre",
+        "Dehaene, Stanislas"
+      ],
+      "title": "Conscious processing and the global neuronal workspace hypothesis",
+      "journal": "Neuron",
+      "year": 2020,
+      "volume": "105",
+      "pages": "776–798",
+      "doi": "10.1016/j.neuron.2020.01.026",
+      "issue": "5"
+    },
+    "luppi2022": {
+      "bibauthors": [
+        "Luppi, Andrea I.",
+        "Mediano, Pedro A. M.",
+        "Rosas, Fernando E.",
+        "Holland, Negin",
+        "Fryer, Tim D.",
+        "O’Brien, John T.",
+        "Rowe, James B.",
+        "Menon, David K.",
+        "Bor, Daniel",
+        "Stamatakis, Emmanuel A."
+      ],
+      "title": "A synergistic core for human brain evolution and cognition",
+      "journal": "Nature Neuroscience",
+      "year": 2022,
+      "volume": "25",
+      "pages": "771–782",
+      "doi": "10.1038/s41593-022-01070-0",
+      "issue": "6"
+    },
+    "mediano2025": {
+      "authors": [
+        "Mediano PAM",
+        "Rosas FE",
+        "Luppi AI",
+        "Carhart-Harris RL",
+        "Bor D",
+        "Seth AK",
+        "Barrett AB"
+      ],
+      "bibauthors": [
+        "Mediano, Pedro A. M.",
+        "Rosas, Fernando E.",
+        "Luppi, Andrea I.",
+        "Carhart-Harris, Robin L.",
+        "Bor, Daniel",
+        "Seth, Anil K.",
+        "Barrett, Adam B."
+      ],
+      "title": "Toward a unified taxonomy of information dynamics via Integrated Information Decomposition",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2025,
+      "volume": "122",
+      "pages": "e2423297122",
+      "doi": "10.1073/pnas.2423297122",
+      "url": "https://doi.org/10.1073/pnas.2423297122"
+    },
+    "williams2010": {
+      "authors": [
+        "Williams PL",
+        "Beer RD"
+      ],
+      "bibauthors": [
+        "Williams, Paul L.",
+        "Beer, Randall D."
+      ],
+      "title": "Nonnegative decomposition of multivariate information",
+      "journal": "arXiv [Preprint]",
+      "year": 2010,
+      "volume": "",
+      "pages": "arXiv:1004.2515",
+      "doi": "10.48550/arXiv.1004.2515",
+      "url": "https://doi.org/10.48550/arXiv.1004.2515"
+    },
+    "barrett2015": {
+      "authors": [
+        "Barrett AB"
+      ],
+      "bibauthors": [
+        "Barrett, Adam B."
+      ],
+      "title": "Exploration of synergistic and redundant information sharing in static and dynamical Gaussian systems",
+      "journal": "Physical Review E",
+      "year": 2015,
+      "volume": "91",
+      "pages": "052802",
+      "doi": "10.1103/PhysRevE.91.052802",
+      "url": "https://doi.org/10.1103/PhysRevE.91.052802"
+    },
+    "guimera2005": {
+      "authors": [
+        "Guimera R",
+        "Nunes Amaral LA"
+      ],
+      "bibauthors": [
+        "Guimerà, Roger",
+        "Nunes Amaral, Luís A."
+      ],
+      "title": "Functional cartography of complex metabolic networks",
+      "journal": "Nature",
+      "year": 2005,
+      "volume": "433",
+      "pages": "895-900",
+      "doi": "10.1038/nature03288",
+      "url": "https://doi.org/10.1038/nature03288"
+    },
+    "luppi2024": {
+      "authors": [
+        "Luppi AI",
+        "Mediano PA",
+        "Rosas FE",
+        "Allanson J",
+        "Pickard J",
+        "Carhart-Harris RL",
+        "Williams GB",
+        "Craig MM",
+        "Finoia P",
+        "Owen AM",
+        "Naci L",
+        "Menon DK",
+        "Bor D",
+        "Stamatakis EA"
+      ],
+      "bibauthors": [
+        "Luppi, Andrea I",
+        "Mediano, Pedro AM",
+        "Rosas, Fernando E",
+        "Allanson, Judith",
+        "Pickard, John",
+        "Carhart-Harris, Robin L",
+        "Williams, Guy B",
+        "Craig, Michael M",
+        "Finoia, Paola",
+        "Owen, Adrian M",
+        "Naci, Lorina",
+        "Menon, David K",
+        "Bor, Daniel",
+        "Stamatakis, Emmanuel A"
+      ],
+      "title": "A synergistic workspace for human consciousness revealed by Integrated Information Decomposition",
+      "journal": "eLife",
+      "year": 2024,
+      "volume": "12",
+      "pages": "RP88173",
+      "doi": "10.7554/elife.88173",
+      "url": "https://doi.org/10.7554/elife.88173"
+    },
+    "yousefi2026": {
+      "authors": [
+        "Yousefi P",
+        "Shinozuka K",
+        "Vizeli P",
+        "Holze F",
+        "Becker AM",
+        "Muller F",
+        "Liechti ME",
+        "Hasler G",
+        "Rodriguez CI",
+        "Luppi A",
+        "Mediano PAM"
+      ],
+      "bibauthors": [
+        "Yousefi, P.",
+        "Shinozuka, K.",
+        "Vizeli, P.",
+        "Holze, F.",
+        "Becker, A. M.",
+        "Muller, F.",
+        "Liechti, M. E.",
+        "Hasler, G.",
+        "Rodriguez, C. I.",
+        "Luppi, A.",
+        "Mediano, P. A. M."
+      ],
+      "title": "Psychedelics restructure the global workspace of consciousness",
+      "journal": "bioRxiv [Preprint]",
+      "year": 2026,
+      "volume": "",
+      "pages": "version 1",
+      "doi": "10.64898/2026.09.28.755172v1",
+      "url": "https://doi.org/10.64898/2026.09.28.755172v1"
+    },
+    "siegel2024": {
+      "authors": [
+        "Siegel JS",
+        "Subramanian S",
+        "Perry D",
+        "Kay BP",
+        "Gordon EM",
+        "Laumann TO",
+        "Reneau TR"
+      ],
+      "bibauthors": [
+        "Siegel, Joshua S.",
+        "Subramanian, Subha",
+        "Perry, Demetrius",
+        "Kay, Benjamin P.",
+        "Gordon, Evan M.",
+        "Laumann, Timothy O.",
+        "Reneau, Travis R."
+      ],
+      "title": "Psilocybin desynchronizes the human brain",
+      "journal": "Nature",
+      "year": 2024,
+      "volume": "632",
+      "pages": "131-138",
+      "doi": "10.1038/s41586-024-07624-5",
+      "url": "https://doi.org/10.1038/s41586-024-07624-5"
+    },
+    "preller2018": {
+      "bibauthors": [
+        "Preller, Katrin H.",
+        "Burt, Joshua B.",
+        "Ji, Jie Lisa",
+        "Schleifer, Charles H.",
+        "Adkinson, Brendan D.",
+        "Stämpfli, Philipp",
+        "Seifritz, Erich",
+        "Repovs, Grega",
+        "Krystal, John H.",
+        "Murray, John D.",
+        "Vollenweider, Franz X.",
+        "Anticevic, Alan"
+      ],
+      "title": "Changes in global and thalamic brain connectivity in LSD-induced altered states of consciousness are attributable to the 5-HT2A receptor",
+      "journal": "eLife",
+      "year": 2018,
+      "volume": "7",
+      "pages": "e35082",
+      "doi": "10.7554/eLife.35082",
+      "issue": ""
+    },
+    "preller2019": {
+      "authors": [
+        "Preller KH",
+        "Razi A",
+        "Zeidman P",
+        "Stampfli P",
+        "Friston KJ",
+        "Vollenweider FX"
+      ],
+      "bibauthors": [
+        "Preller, Katrin H.",
+        "Razi, Adeel",
+        "Zeidman, Peter",
+        "Stämpfli, Philipp",
+        "Friston, Karl J.",
+        "Vollenweider, Franz X."
+      ],
+      "title": "Effective connectivity changes in LSD-induced altered states of consciousness in humans",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2019,
+      "volume": "116",
+      "pages": "2743-2748",
+      "doi": "10.1073/pnas.1815129116",
+      "url": "https://doi.org/10.1073/pnas.1815129116"
+    },
+    "rossi2021": {
+      "authors": [
+        "Rossi S",
+        "Antal A",
+        "Bestmann S",
+        "Bikson M",
+        "Brewer C",
+        "Brockmoller J",
+        "Carpenter LL"
+      ],
+      "bibauthors": [
+        "Rossi, Simone",
+        "Antal, Andrea",
+        "Bestmann, Sven",
+        "Bikson, Marom",
+        "Brewer, Carmen",
+        "Brockmöller, Jürgen",
+        "Carpenter, Linda L."
+      ],
+      "title": "Safety and recommendations for TMS use in healthy subjects and patient populations, with updates on training, ethical and regulatory issues: Expert Guidelines",
+      "journal": "Clinical Neurophysiology",
+      "year": 2021,
+      "volume": "132",
+      "pages": "269-306",
+      "doi": "10.1016/j.clinph.2020.10.003",
+      "url": "https://doi.org/10.1016/j.clinph.2020.10.003"
+    },
+    "beynel2020": {
+      "authors": [
+        "Beynel L",
+        "Powers JP",
+        "Appelbaum LG"
+      ],
+      "bibauthors": [
+        "Beynel, Lysianne",
+        "Powers, John P.",
+        "Appelbaum, Lawrence G."
+      ],
+      "title": "Effects of repetitive transcranial magnetic stimulation on resting-state connectivity: A systematic review",
+      "journal": "NeuroImage",
+      "year": 2020,
+      "volume": "211",
+      "pages": "116596",
+      "doi": "10.1016/j.neuroimage.2020.116596",
+      "url": "https://doi.org/10.1016/j.neuroimage.2020.116596"
+    },
+    "strafella2001": {
+      "authors": [
+        "Strafella AP",
+        "Paus T",
+        "Barrett J",
+        "Dagher A"
+      ],
+      "bibauthors": [
+        "Strafella, Antonio P.",
+        "Paus, Tomáš",
+        "Barrett, Jennifer",
+        "Dagher, Alain"
+      ],
+      "title": "Repetitive transcranial magnetic stimulation of the human prefrontal cortex induces dopamine release in the caudate nucleus",
+      "journal": "Journal of Neuroscience",
+      "year": 2001,
+      "volume": "21",
+      "pages": "RC157",
+      "doi": "10.1523/JNEUROSCI.21-15-j0003.2001",
+      "url": "https://doi.org/10.1523/JNEUROSCI.21-15-j0003.2001"
+    },
+    "alkhasli2019": {
+      "authors": [
+        "Alkhasli I",
+        "Sakreida K",
+        "Mottaghy FM",
+        "Binkofski F"
+      ],
+      "bibauthors": [
+        "Alkhasli, Isabel",
+        "Sakreida, Katrin",
+        "Mottaghy, Felix M.",
+        "Binkofski, Ferdinand"
+      ],
+      "title": "Modulation of Fronto-Striatal Functional Connectivity Using Transcranial Magnetic Stimulation",
+      "journal": "Frontiers in Human Neuroscience",
+      "year": 2019,
+      "volume": "13",
+      "pages": "190",
+      "doi": "10.3389/fnhum.2019.00190",
+      "url": "https://doi.org/10.3389/fnhum.2019.00190"
+    },
+    "castrillon2020": {
+      "bibauthors": [
+        "Castrillon, Gabriel",
+        "Sollmann, Nico",
+        "Kurcyus, Katarzyna",
+        "Razi, Adeel",
+        "Krieg, Sandro M.",
+        "Riedl, Valentin"
+      ],
+      "title": "The physiological effects of noninvasive brain stimulation fundamentally differ across the human cortex",
+      "journal": "Science Advances",
+      "year": 2020,
+      "volume": "6",
+      "pages": "eaay2739",
+      "doi": "10.1126/sciadv.aay2739",
+      "issue": "5"
+    },
+    "haber2010": {
+      "authors": [
+        "Haber SN",
+        "Knutson B"
+      ],
+      "bibauthors": [
+        "Haber, Suzanne N.",
+        "Knutson, Brian"
+      ],
+      "title": "The reward circuit: linking primate anatomy and human imaging",
+      "journal": "Neuropsychopharmacology",
+      "year": 2010,
+      "volume": "35",
+      "pages": "4-26",
+      "doi": "10.1038/npp.2009.129",
+      "url": "https://doi.org/10.1038/npp.2009.129"
+    },
+    "dataset2019": {
+      "bibauthors": [
+        "Castrillon, Gabriel",
+        "Sollmann, Nico",
+        "Kurcyus, Katarzyna",
+        "Razi, Adeel",
+        "Krieg, Sandro M.",
+        "Riedl, Valentin"
+      ],
+      "title": "The physiological effects of non-invasive brain stimulation fundamentally differ across the human cortex",
+      "journal": "OpenNeuro",
+      "year": "n.d.",
+      "volume": "",
+      "pages": "Version 2.1.0",
+      "doi": "10.18112/openneuro.ds001927.v2.1.0",
+      "issue": ""
+    },
+    "esteban2019": {
+      "authors": [
+        "Esteban O",
+        "Markiewicz CJ",
+        "Blair RW",
+        "Moodie CA",
+        "Isik AI",
+        "Erramuzpe A",
+        "Kent JD",
+        "Goncalves M",
+        "DuPre E",
+        "Snyder M",
+        "Oya H",
+        "Ghosh SS",
+        "Wright J",
+        "Durnez J",
+        "Poldrack RA",
+        "Gorgolewski KJ"
+      ],
+      "bibauthors": [
+        "Esteban, Oscar",
+        "Markiewicz, Christopher J.",
+        "Blair, Ross W.",
+        "Moodie, Craig A.",
+        "Isik, A. Ilkay",
+        "Erramuzpe, Asier",
+        "Kent, James D.",
+        "Goncalves, Mathias",
+        "DuPre, Elizabeth",
+        "Snyder, Madeleine",
+        "Oya, Hiroyuki",
+        "Ghosh, Satrajit S.",
+        "Wright, Jessey",
+        "Durnez, Joke",
+        "Poldrack, Russell A.",
+        "Gorgolewski, Krzysztof J."
+      ],
+      "title": "fMRIPrep: a robust preprocessing pipeline for functional MRI",
+      "journal": "Nature Methods",
+      "year": 2019,
+      "volume": "16",
+      "pages": "111-116",
+      "doi": "10.1038/s41592-018-0235-4",
+      "url": "https://doi.org/10.1038/s41592-018-0235-4"
+    },
+    "power2012": {
+      "authors": [
+        "Power JD",
+        "Barnes KA",
+        "Snyder AZ",
+        "Schlaggar BL",
+        "Petersen SE"
+      ],
+      "bibauthors": [
+        "Power, Jonathan D.",
+        "Barnes, Kelly A.",
+        "Snyder, Abraham Z.",
+        "Schlaggar, Bradley L.",
+        "Petersen, Steven E."
+      ],
+      "title": "Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion",
+      "journal": "NeuroImage",
+      "year": 2012,
+      "volume": "59",
+      "pages": "2142-2154",
+      "doi": "10.1016/j.neuroimage.2011.10.018",
+      "url": "https://doi.org/10.1016/j.neuroimage.2011.10.018"
+    },
+    "whitfield2012": {
+      "authors": [
+        "Whitfield-Gabrieli S",
+        "Nieto-Castanon A"
+      ],
+      "bibauthors": [
+        "Whitfield-Gabrieli, Susan",
+        "Nieto-Castanon, Alfonso"
+      ],
+      "title": "CONN: A functional connectivity toolbox for correlated and anticorrelated brain networks",
+      "journal": "Brain Connectivity",
+      "year": 2012,
+      "volume": "2",
+      "pages": "125-141",
+      "doi": "10.1089/brain.2012.0073",
+      "url": "https://doi.org/10.1089/brain.2012.0073"
+    },
+    "behzadi2007": {
+      "authors": [
+        "Behzadi Y",
+        "Restom K",
+        "Liau J",
+        "Liu TT"
+      ],
+      "bibauthors": [
+        "Behzadi, Yashar",
+        "Restom, Khaled",
+        "Liau, Joy",
+        "Liu, Thomas T."
+      ],
+      "title": "A component based noise correction method (CompCor) for BOLD and perfusion based fMRI",
+      "journal": "NeuroImage",
+      "year": 2007,
+      "volume": "37",
+      "pages": "90-101",
+      "doi": "10.1016/j.neuroimage.2007.04.042",
+      "url": "https://doi.org/10.1016/j.neuroimage.2007.04.042"
+    },
+    "ciric2017": {
+      "authors": [
+        "Ciric R",
+        "Wolf DH",
+        "Power JD",
+        "Roalf DR",
+        "Baum GL",
+        "Ruparel K",
+        "Shinohara RT"
+      ],
+      "bibauthors": [
+        "Ciric, Rastko",
+        "Wolf, Daniel H.",
+        "Power, Jonathan D.",
+        "Roalf, David R.",
+        "Baum, Graham L.",
+        "Ruparel, Kosha",
+        "Shinohara, Russell T."
+      ],
+      "title": "Benchmarking of participant-level confound regression strategies for the control of motion artifact in studies of functional connectivity",
+      "journal": "NeuroImage",
+      "year": 2017,
+      "volume": "154",
+      "pages": "174-187",
+      "doi": "10.1016/j.neuroimage.2017.03.020",
+      "url": "https://doi.org/10.1016/j.neuroimage.2017.03.020"
+    },
+    "schaefer2018": {
+      "authors": [
+        "Schaefer A",
+        "Kong R",
+        "Gordon EM",
+        "Laumann TO",
+        "Zuo XN",
+        "Holmes AJ",
+        "Eickhoff SB",
+        "Yeo BTT"
+      ],
+      "bibauthors": [
+        "Schaefer, Alexander",
+        "Kong, Ru",
+        "Gordon, Evan M",
+        "Laumann, Timothy O",
+        "Zuo, Xi-Nian",
+        "Holmes, Avram J",
+        "Eickhoff, Simon B",
+        "Yeo, B T Thomas"
+      ],
+      "title": "Local-global parcellation of the human cerebral cortex from intrinsic functional connectivity MRI",
+      "journal": "Cerebral Cortex",
+      "year": 2018,
+      "volume": "28",
+      "pages": "3095-3114",
+      "doi": "10.1093/cercor/bhx179",
+      "url": "https://doi.org/10.1093/cercor/bhx179"
+    },
+    "tian2020": {
+      "authors": [
+        "Tian Y",
+        "Margulies DS",
+        "Breakspear M",
+        "Zalesky A"
+      ],
+      "bibauthors": [
+        "Tian, Ye",
+        "Margulies, Daniel S.",
+        "Breakspear, Michael",
+        "Zalesky, Andrew"
+      ],
+      "title": "Topographic organization of the human subcortex unveiled with functional connectivity gradients",
+      "journal": "Nature Neuroscience",
+      "year": 2020,
+      "volume": "23",
+      "pages": "1421-1432",
+      "doi": "10.1038/s41593-020-00711-6",
+      "url": "https://doi.org/10.1038/s41593-020-00711-6"
+    },
+    "wu2013": {
+      "authors": [
+        "Wu GR",
+        "Liao W",
+        "Stramaglia S",
+        "Ding JR",
+        "Chen H",
+        "Marinazzo D"
+      ],
+      "bibauthors": [
+        "Wu, Guo-Rong",
+        "Liao, Wei",
+        "Stramaglia, Sebastiano",
+        "Ding, Ju-Rong",
+        "Chen, Huafu",
+        "Marinazzo, Daniele"
+      ],
+      "title": "A blind deconvolution approach to recover effective connectivity brain networks from resting state fMRI data",
+      "journal": "Medical Image Analysis",
+      "year": 2013,
+      "volume": "17",
+      "pages": "365-374",
+      "doi": "10.1016/j.media.2013.01.003",
+      "url": "https://doi.org/10.1016/j.media.2013.01.003"
+    },
+    "liardi2025": {
+      "authors": [
+        "Liardi A",
+        "Rosas FE",
+        "Carhart-Harris RL",
+        "Blackburne G",
+        "Bor D",
+        "Mediano PAM"
+      ],
+      "bibauthors": [
+        "Liardi, Alberto",
+        "Rosas, Fernando E.",
+        "Carhart-Harris, Robin L.",
+        "Blackburne, George",
+        "Bor, Daniel",
+        "Mediano, Pedro A. M."
+      ],
+      "title": "Null models for comparing information decomposition across complex systems",
+      "journal": "PLOS Computational Biology",
+      "year": 2025,
+      "volume": "21",
+      "pages": "e1013629",
+      "doi": "10.1371/journal.pcbi.1013629",
+      "url": "https://doi.org/10.1371/journal.pcbi.1013629"
+    },
+    "blackburne2026": {
+      "authors": [
+        "Blackburne G",
+        "Liardi A",
+        "Mallaroni P",
+        "McAlpine R",
+        "Carhart-Harris R",
+        "Timmermann C",
+        "Muthukumaraswamy SD",
+        "Skipper JI",
+        "Mediano PAM"
+      ],
+      "bibauthors": [
+        "Blackburne, G.",
+        "Liardi, A.",
+        "Mallaroni, P.",
+        "McAlpine, R.",
+        "Carhart-Harris, R.",
+        "Timmermann, C.",
+        "Muthukumaraswamy, S. D.",
+        "Skipper, J. I.",
+        "Mediano, P. A. M."
+      ],
+      "title": "Psychedelics restructure information in the human brain",
+      "journal": "bioRxiv [Preprint]",
+      "year": 2026,
+      "volume": "",
+      "pages": "version 2",
+      "doi": "10.64898/2026.10.01.755915v2",
+      "url": "https://doi.org/10.64898/2026.10.01.755915v2"
+    },
+    "winkler2014": {
+      "authors": [
+        "Winkler AM",
+        "Ridgway GR",
+        "Webster MA",
+        "Smith SM",
+        "Nichols TE"
+      ],
+      "bibauthors": [
+        "Winkler, Anderson M.",
+        "Ridgway, Gerard R.",
+        "Webster, Matthew A.",
+        "Smith, Stephen M.",
+        "Nichols, Thomas E."
+      ],
+      "title": "Permutation inference for the general linear model",
+      "journal": "NeuroImage",
+      "year": 2014,
+      "volume": "92",
+      "pages": "381-397",
+      "doi": "10.1016/j.neuroimage.2014.01.060",
+      "url": "https://doi.org/10.1016/j.neuroimage.2014.01.060"
+    },
+    "wang2014": {
+      "authors": [
+        "Wang JX",
+        "Rogers LM",
+        "Gross EZ",
+        "Ryals AJ",
+        "Dokucu ME",
+        "Brandstatt KL",
+        "Hermiller MS",
+        "Voss JL"
+      ],
+      "bibauthors": [
+        "Wang, Jane X.",
+        "Rogers, Lynn M.",
+        "Gross, Evan Z.",
+        "Ryals, Anthony J.",
+        "Dokucu, Mehmet E.",
+        "Brandstatt, Kelly L.",
+        "Hermiller, Molly S.",
+        "Voss, Joel L."
+      ],
+      "title": "Targeted enhancement of cortical-hippocampal brain networks and associative memory",
+      "journal": "Science",
+      "year": 2014,
+      "volume": "345",
+      "pages": "1054-1057",
+      "doi": "10.1126/science.1252900",
+      "url": "https://doi.org/10.1126/science.1252900"
+    },
+    "hwang2017": {
+      "authors": [
+        "Hwang K",
+        "Bertolero MA",
+        "Liu WB",
+        "D'Esposito M"
+      ],
+      "bibauthors": [
+        "Hwang, Kai",
+        "Bertolero, Maxwell A.",
+        "Liu, William B.",
+        "D'Esposito, Mark"
+      ],
+      "title": "The Human Thalamus Is an Integrative Hub for Functional Brain Networks",
+      "journal": "Journal of Neuroscience",
+      "year": 2017,
+      "volume": "37",
+      "pages": "5594-5607",
+      "doi": "10.1523/JNEUROSCI.0067-17.2017",
+      "url": "https://doi.org/10.1523/JNEUROSCI.0067-17.2017"
+    },
+    "duecker2015": {
+      "authors": [
+        "Duecker F",
+        "Sack AT"
+      ],
+      "bibauthors": [
+        "Duecker, Felix",
+        "Sack, Alexander T."
+      ],
+      "title": "Rethinking the role of sham TMS",
+      "journal": "Frontiers in Psychology",
+      "year": 2015,
+      "volume": "6",
+      "pages": "210",
+      "doi": "10.3389/fpsyg.2015.00210",
+      "url": "https://doi.org/10.3389/fpsyg.2015.00210"
+    }
+  },
+  "count": 33
+}

@@ -1,0 +1,30 @@
+{
+  "journal": "Neuroscience of Consciousness",
+  "article_type": "Research Article",
+  "documents": [
+    {
+      "file": "Manuscript_NoC.docx",
+      "main_words": 2813,
+      "abstract_words": 245,
+      "total_words": 4639,
+      "citations": 65,
+      "tables": 1,
+      "figures": 2,
+      "sha256": "6af6b0f77dde2e329f0e6d8f4b888707e9a12bf283255b5be2240fbfe143fd76"
+    },
+    {
+      "file": "Supplement_NoC.docx",
+      "main_words": null,
+      "abstract_words": null,
+      "total_words": 2155,
+      "citations": 0,
+      "tables": 4,
+      "figures": 0,
+      "sha256": "09cfbf25c365d8ad02504ee148139adad1c5e744b7c04d8d9b91245bee57b42a"
+    }
+  ],
+  "analysis_source": "notebooks/Manuscript_Analysis.ipynb",
+  "tables_source": "output/manuscript_notebook/manuscript_tables.json",
+  "citation_style": "Vancouver numbered square brackets [1, 2] with live Zotero CSL fields",
+  "pending_author_fields": []
+}
